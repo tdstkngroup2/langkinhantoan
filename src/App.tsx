@@ -3,6 +3,7 @@ import { BotanicalCornerLeft, BotanicalCornerRight } from './components/Botanica
 import { EndScreen } from './components/EndScreen';
 import { GameStage } from './components/GameStage';
 import { HandbookBookModal } from './components/HandbookBookModal';
+import { HandbookPdfModal } from './components/HandbookPdfModal';
 import { NotebookModal } from './components/NotebookModal';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
@@ -35,6 +36,7 @@ export const App: React.FC = () => {
   );
   const [notebookOpen, setNotebookOpen] = useState(false);
   const [handbookOpen, setHandbookOpen] = useState(false);
+  const [handbookPdfOpen, setHandbookPdfOpen] = useState(false);
 
   useEffect(() => {
     soundEngine.setEnabled(progress.soundEnabled);
@@ -219,6 +221,10 @@ export const App: React.FC = () => {
             <div className="site-band-warm site-band-last">
               <div className="site-container">
                 <HandbookPage
+                  onOpenPdfViewer={() => {
+                    soundEngine.playTap();
+                    setHandbookPdfOpen(true);
+                  }}
                   onOpenInteractiveBook={() => {
                     soundEngine.playTap();
                     setHandbookOpen(true);
@@ -266,6 +272,11 @@ export const App: React.FC = () => {
       <HandbookBookModal
         isOpen={handbookOpen}
         onClose={() => setHandbookOpen(false)}
+      />
+
+      <HandbookPdfModal
+        isOpen={handbookPdfOpen}
+        onClose={() => setHandbookPdfOpen(false)}
       />
     </>
   );

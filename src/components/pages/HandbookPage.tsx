@@ -10,6 +10,7 @@ import {
 import { assetUrl } from '../../utils/assets';
 
 interface HandbookPageProps {
+  onOpenPdfViewer: () => void;
   onOpenInteractiveBook: () => void;
 }
 
@@ -20,7 +21,10 @@ const HANDBOOK_TOC = [
   { title: 'Khi cần tìm kiếm sự giúp đỡ & 10 nguyên tắc', color: '#2D5C7C' },
 ];
 
-export const HandbookPage: React.FC<HandbookPageProps> = ({ onOpenInteractiveBook }) => {
+export const HandbookPage: React.FC<HandbookPageProps> = ({
+  onOpenPdfViewer,
+  onOpenInteractiveBook,
+}) => {
   return (
     <section id="cam-nang" className="site-section site-section-band" aria-labelledby="handbook-title">
       <div className="site-handbook-top">
@@ -101,16 +105,15 @@ export const HandbookPage: React.FC<HandbookPageProps> = ({ onOpenInteractiveBoo
             </div>
 
             <div className="site-handbook-cta-stack">
-              <a
-                href={assetUrl('Cam-Nang-An-Toan-Lang-Kinh-Nho.pdf')}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
                 className="site-btn-coral site-btn-lg"
                 style={{ width: '100%' }}
+                onClick={onOpenPdfViewer}
               >
                 <BookOpen size={17} aria-hidden="true" />
                 <span>Mở cẩm nang</span>
-              </a>
+              </button>
 
               <button
                 type="button"

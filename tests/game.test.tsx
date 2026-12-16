@@ -219,9 +219,31 @@ describe('4-Page Website Spec v2.0 & Gameplay Flow (Integration)', () => {
     expect(screen.getByText(/Kiến thức nhỏ – Hành trang cần thiết/i)).toBeInTheDocument();
     expect(screen.getByText(/Danh mục nội dung/i)).toBeInTheDocument();
 
-    const openPdfLink = screen.getByRole('link', { name: /Mở cẩm nang/i });
-    expect(openPdfLink).toHaveAttribute('target', '_blank');
-    expect(openPdfLink.getAttribute('href')).toContain('Cam-Nang-An-Toan-Lang-Kinh-Nho.pdf');
+    const openPdfBtn = screen.getByRole('button', { name: /Mở cẩm nang/i });
+    expect(openPdfBtn).toBeInTheDocument();
+  });
+
+  it('opens the built-in PDF viewer inline when clicking Mở cẩm nang and exposes reader controls', () => {
+    render(<App />);
+
+    fireEvent.click(screen.getByRole('button', { name: /Tìm hiểu cẩm nang/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Mở cẩm nang/i }));
+
+    const pdfDialog = screen.getByRole('dialog', { name: /Trình xem PDF Cẩm nang/i });
+    expect(pdfDialog).toBeInTheDocument();
+
+    // Controls: view mode toggle, zoom controls, page navigation, download/external fallback, close
+    expect(screen.getByRole('button', { name: /Xem cuộn dọc/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Thu nhỏ/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Phóng to/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Vừa khung/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Tải PDF/i })).toHaveAttribute(
+      'href',
+      expect.stringContaining('Cam-Nang-An-Toan-Lang-Kinh-Nho.pdf')
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Đóng trình xem PDF/i }));
+    expect(screen.queryByRole('dialog', { name: /Trình xem PDF Cẩm nang/i })).not.toBeInTheDocument();
   });
 
   it('launches playable 14-scenario game from Journey page, opens Notebook with Hotline 111, and enforces no-skip flow', () => {
