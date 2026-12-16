@@ -232,8 +232,10 @@ describe('4-Page Website Spec v2.0 & Gameplay Flow (Integration)', () => {
     const pdfDialog = screen.getByRole('dialog', { name: /Trình xem PDF Cẩm nang/i });
     expect(pdfDialog).toBeInTheDocument();
 
-    // Controls: view mode toggle, zoom controls, page navigation, download/external fallback, close
-    expect(screen.getByRole('button', { name: /Xem cuộn dọc/i })).toBeInTheDocument();
+    // Controls: always continuous vertical scroll (no view-mode toggle), zoom, download/close
+    expect(
+      screen.queryByRole('button', { name: /Xem cuộn dọc|Xem từng trang/i })
+    ).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Thu nhỏ/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Phóng to/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Vừa khung/i })).toBeInTheDocument();

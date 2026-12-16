@@ -11,10 +11,8 @@ import {
   BookOpen,
   Download,
   ExternalLink,
-  FileText,
   Maximize2,
   Minimize2,
-  Rows3,
   Scan,
   X,
   ZoomIn,
@@ -33,7 +31,6 @@ interface PdfCanvasPageProps {
   pdfDoc: PDFDocumentProxy;
   pageNumber: number;
   scale: number;
-  isScrollMode: boolean;
   onRegisterElement?: (pageNumber: number, el: HTMLDivElement | null) => void;
   onBecameVisible?: (pageNumber: number) => void;
 }
@@ -50,13 +47,12 @@ const PdfCanvasPage: React.FC<PdfCanvasPageProps> = ({
   pdfDoc,
   pageNumber,
   scale,
-  isScrollMode,
   onRegisterElement,
   onBecameVisible,
 }) => {
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [shouldRender, setShouldRender] = useState(!isScrollMode || pageNumber <= 2);
+  const [shouldRender, setShouldRender] = useState(pageNumber <= 2);
   const [rendering, setRendering] = useState(true);
 
   const setWrapperNode = useCallback(
@@ -67,12 +63,8 @@ const PdfCanvasPage: React.FC<PdfCanvasPageProps> = ({
     [onRegisterElement, pageNumber]
   );
 
-  // Lazy-enable rendering and active-page tracking in continuous scroll mode
+  // Lazy-enable rendering and active-page tracking in continuous scroll view
   useEffect(() => {
-    if (!isScrollMode) {
-      setShouldRender(true);
-      return;
-    }
     const el = wrapperRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') {
       setShouldRender(true);
@@ -95,7 +87,7 @@ const PdfCanvasPage: React.FC<PdfCanvasPageProps> = ({
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [isScrollMode, onBecameVisible, pageNumber]);
+  }, [onBecameVisible, pageNumber]);
 
   useEffect(() => {
     if (!shouldRender) return;
@@ -173,12 +165,10 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
   const shellRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const pageElementsRef = useRef<Record<number, HTMLDivElement | null>>({});
-  const touchStartX = useRef<number | null>(null);
 
   const [pdfDoc, setPdfDoc] = useState<PDFDocumentProxy | null>(null);
   const [numPages, setNumPages] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
-  const [viewMode, setViewMode] = useState<'single' | 'scroll'>('single');
   const [zoomMode, setZoomMode] = useState<'fit' | 'manual'>('fit');
   const [manualScale, setManualScale] = useState(1);
   const [fitScale, setFitScale] = useState(1);
@@ -264,16 +254,9 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
 
     const updateFitScale = () => {
       const padX = window.innerWidth <= 640 ? 20 : 40;
-      const padY = window.innerWidth <= 640 ? 48 : 56;
       const availW = Math.max(240, stage.clientWidth - padX);
-      const availH = Math.max(220, stage.clientHeight - padY);
       const widthScale = availW / basePageSize.width;
-      const heightScale = availH / basePageSize.height;
-      const next =
-        viewMode === 'single'
-          ? Math.min(widthScale, heightScale)
-          : widthScale;
-      setFitScale(Math.max(0.35, Math.min(2.0, next)));
+      setFitScale(Math.max(0.35, Math.min(2.0, widthScale)));
     };
 
     updateFitScale();
@@ -286,7 +269,7 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
     const observer = new ResizeObserver(updateFitScale);
     observer.observe(stage);
     return () => observer.disconnect();
-  }, [isOpen, basePageSize, viewMode]);
+  }, [isOpen, basePageSize]);
 
   // Track fullscreen changes cleanly
   useEffect(() => {
@@ -307,12 +290,10 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
       setCurrentPage(clamped);
       soundEngine.playTap();
 
-      if (viewMode === 'scroll') {
-        const el = pageElementsRef.current[clamped];
-        el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      const el = pageElementsRef.current[clamped];
+      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     },
-    [numPages, viewMode]
+    [numPages]
   );
 
   const handleZoomOut = useCallback(() => {
@@ -354,9 +335,9 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
-      } else if (e.key === 'ArrowRight' && viewMode === 'single') {
+      } else if (e.key === 'ArrowRight') {
         goToPage(currentPage + 1);
-      } else if (e.key === 'ArrowLeft' && viewMode === 'single') {
+      } else if (e.key === 'ArrowLeft') {
         goToPage(currentPage - 1);
       } else if (e.key === '+' || e.key === '=') {
         handleZoomIn();
@@ -366,7 +347,7 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [currentPage, goToPage, handleZoomIn, handleZoomOut, isOpen, onClose, viewMode]);
+  }, [currentPage, goToPage, handleZoomIn, handleZoomOut, isOpen, onClose]);
 
   const registerPageElement = useCallback((pageNum: number, el: HTMLDivElement | null) => {
     pageElementsRef.current[pageNum] = el;
@@ -386,18 +367,6 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
         ref={shellRef}
         className="pdf-viewer-shell"
         onClick={(e) => e.stopPropagation()}
-        onTouchStart={(e) => {
-          touchStartX.current = e.touches[0]?.clientX ?? null;
-        }}
-        onTouchEnd={(e) => {
-          if (viewMode !== 'single' || zoomMode !== 'fit' || touchStartX.current === null) {
-            return;
-          }
-          const deltaX = (e.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
-          touchStartX.current = null;
-          if (deltaX < -52) goToPage(currentPage + 1);
-          if (deltaX > 52) goToPage(currentPage - 1);
-        }}
       >
         <header className="pdf-viewer-topbar">
           <div className="pdf-viewer-brand">
@@ -413,19 +382,6 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
           </div>
 
           <div className="pdf-viewer-top-actions">
-            <button
-              type="button"
-              className={`btn-ink ${viewMode === 'scroll' ? 'btn-safe' : 'btn-secondary'}`}
-              onClick={() => {
-                soundEngine.playTap();
-                setViewMode((m) => (m === 'single' ? 'scroll' : 'single'));
-              }}
-              aria-label={viewMode === 'single' ? 'Xem cuộn dọc' : 'Xem từng trang'}
-            >
-              {viewMode === 'single' ? <Rows3 size={15} /> : <FileText size={15} />}
-              <span>{viewMode === 'single' ? 'Xem cuộn dọc' : 'Xem từng trang'}</span>
-            </button>
-
             <button
               type="button"
               className="btn-ink btn-secondary pdf-btn-icon-label"
@@ -523,10 +479,7 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
           </div>
         </div>
 
-        <div
-          ref={stageRef}
-          className={`pdf-viewer-stage ${viewMode === 'scroll' ? 'is-scroll' : 'is-single'}`}
-        >
+        <div ref={stageRef} className="pdf-viewer-stage is-scroll">
           {isLoading && (
             <div className="pdf-state-card" role="status" aria-live="polite">
               <div className="pdf-spinner" aria-hidden="true" />
@@ -569,18 +522,7 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
             </div>
           )}
 
-          {!isLoading && !loadError && pdfDoc && viewMode === 'single' && (
-            <div className="pdf-single-center">
-              <PdfCanvasPage
-                pdfDoc={pdfDoc}
-                pageNumber={currentPage}
-                scale={activeScale}
-                isScrollMode={false}
-              />
-            </div>
-          )}
-
-          {!isLoading && !loadError && pdfDoc && viewMode === 'scroll' && (
+          {!isLoading && !loadError && pdfDoc && (
             <div className="pdf-scroll-stack">
               {Array.from({ length: numPages }, (_, idx) => {
                 const pageNum = idx + 1;
@@ -590,7 +532,6 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
                     pdfDoc={pdfDoc}
                     pageNumber={pageNum}
                     scale={activeScale}
-                    isScrollMode
                     onRegisterElement={registerPageElement}
                     onBecameVisible={setCurrentPage}
                   />
