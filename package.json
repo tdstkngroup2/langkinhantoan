@@ -1,0 +1,31 @@
+{
+  "name": "lang-kinh-an-toan",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Lăng Kính An Toàn — 7 Ngày Trong Thân Phận Mới: Web game giáo dục nhập vai góc nhìn thứ nhất về phòng chống quấy rối, bắt nạt và xâm phạm quyền riêng tư.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "jsdom": "^26.1.0",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.3"
+  }
+}

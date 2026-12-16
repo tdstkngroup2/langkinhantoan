@@ -1,0 +1,114 @@
+/* ==========================================================================
+   3-LAYER DESIGN TOKENS — Lăng Kính An Toàn (Warm Storybook Portal & Game)
+   Aligned with Spec v2.0 Section 3.2 palette:
+   Cream canvas (#FFF8F1 / #F8EDE7), warm ink (#3D2C29), coral (#D97970 /
+   AA-calibrated #C45348), blush (#F5DCD7), sage (#DCE9D9), sky (#DCE5F0),
+   butter-cream (#F3E2BD) with >= 4.5:1 WCAG AA text contrast.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     LAYER 1: PRIMITIVE TOKENS
+     ------------------------------------------------------------------------ */
+  --raw-cream-50: #FFFDFB;
+  --raw-cream-100: #FFF8F1;
+  --raw-cream-200: #F8EDE7;
+  --raw-cream-300: #E5D2C8;
+
+  --raw-ink-900: #3D2C29;
+  --raw-ink-700: #59443F;
+  --raw-ink-500: #775F59;
+  --raw-ink-400: #967D77;
+
+  --raw-coral-100: #F5DCD7;
+  --raw-coral-400: #D97970;
+  --raw-coral-500: #C45348;
+  --raw-coral-600: #AC4137;
+
+  --raw-sage-100: #DCE9D9;
+  --raw-sage-500: #4C8C6B;
+  --raw-sage-600: #236B4D;
+  --raw-sage-700: #1A543C;
+
+  --raw-amber-100: #F3E2BD;
+  --raw-amber-500: #D9922B;
+  --raw-amber-600: #995C08;
+
+  --raw-sky-100: #DCE5F0;
+  --raw-sky-600: #2D5C7C;
+
+  --raw-rose-100: #FCE8EB;
+  --raw-rose-700: #AD2436;
+
+  --raw-font-display: 'Fraunces', Georgia, serif;
+  --raw-font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+
+  --raw-radius-sm: 10px;
+  --raw-radius-md: 16px;
+  --raw-radius-lg: 22px;
+  --raw-radius-xl: 26px;
+  --raw-radius-pill: 9999px;
+
+  /* ------------------------------------------------------------------------
+     LAYER 2: SEMANTIC TOKENS
+     ------------------------------------------------------------------------ */
+  --bg-canvas: var(--raw-cream-100);
+  --bg-canvas-warm: var(--raw-cream-200);
+  --bg-surface: var(--raw-cream-50);
+  --bg-surface-muted: var(--raw-cream-200);
+  --bg-blush-soft: var(--raw-coral-100);
+  --bg-sage-soft: var(--raw-sage-100);
+  --bg-sky-soft: var(--raw-sky-100);
+  --bg-cream-gold: var(--raw-amber-100);
+  --bg-overlay-glass: rgba(255, 252, 248, 0.95);
+  --bg-overlay-dark: rgba(42, 28, 24, 0.72);
+
+  --text-primary: var(--raw-ink-900);
+  --text-secondary: var(--raw-ink-700);
+  --text-muted: var(--raw-ink-500);
+  --text-on-accent: #FFFFFF;
+
+  --border-ink: var(--raw-ink-900);
+  --border-warm: rgba(61, 44, 41, 0.22);
+  --border-portal: #D8BFB4;
+  --border-soft: var(--raw-cream-300);
+
+  --accent-coral: var(--raw-coral-400);
+  --accent-primary: var(--raw-coral-500);
+  --accent-primary-hover: var(--raw-coral-600);
+  --accent-primary-soft: var(--raw-coral-100);
+
+  --status-safe: var(--raw-sage-600);
+  --status-safe-hover: var(--raw-sage-700);
+  --status-safe-bg: var(--raw-sage-100);
+  --status-partial: var(--raw-sky-600);
+  --status-partial-bg: var(--raw-sky-100);
+  --status-warn: var(--raw-amber-600);
+  --status-warn-bg: var(--raw-amber-100);
+  --status-danger: var(--raw-rose-700);
+  --status-danger-bg: var(--raw-rose-100);
+
+  /* Tactile storybook shadows */
+  --shadow-card: 0 4px 0 var(--raw-ink-900), 0 14px 32px rgba(61, 44, 41, 0.10);
+  --shadow-card-sm: 0 2px 0 rgba(61, 44, 41, 0.85), 0 6px 16px rgba(61, 44, 41, 0.08);
+  --shadow-soft: 0 8px 24px rgba(138, 92, 76, 0.08);
+  --shadow-portal: 0 8px 24px rgba(138, 92, 76, 0.09);
+  --shadow-button: 0 2.5px 0 var(--raw-ink-900);
+  --shadow-button-active: 0 1px 0 var(--raw-ink-900);
+
+  /* Motion */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 340ms;
+
+  /* ------------------------------------------------------------------------
+     LAYER 3: COMPONENT TOKENS
+     ------------------------------------------------------------------------ */
+  --hud-height: 60px;
+  --site-max-width: 1160px;
+  --card-border-width: 1.5px;
+  --choice-bg: var(--bg-surface);
+  --choice-bg-hover: var(--raw-amber-100);
+  --dialogue-bg: var(--bg-overlay-glass);
+}
