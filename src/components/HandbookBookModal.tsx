@@ -153,9 +153,9 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
       id: 'bullying',
       pageNumber: 3,
       tabLabel: '3. Bắt nạt',
-      chapterBadge: 'Chương 2 • UNICEF',
+      chapterBadge: 'Chương 2 • Chuẩn quốc tế',
       title: 'Nhận Diện Bắt Nạt & Bảng Phân Biệt',
-      subtitle: '3 đặc điểm theo UNICEF và điểm khác nhau giữa Quấy rối với Bắt nạt',
+      subtitle: '3 đặc điểm theo Quỹ Nhi đồng Liên Hợp Quốc và điểm khác nhau giữa Quấy rối với Bắt nạt',
       illustration: 'assets/events/cg_s1_teasing_window.png',
       mascotAvatar: 'friend_female',
       mascotSprite: 'lan_uncomfortable',
@@ -505,7 +505,7 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
       tabLabel: '12. Nguyên tắc',
       chapterBadge: 'Trang Cuối • Bìa Sau',
       title: '10 Nguyên Tắc Vàng Tự Bảo Vệ Bản Thân',
-      subtitle: 'Ghi nhớ mỗi ngày — Kèm nguồn tài liệu đối chiếu UNICEF & Pháp luật',
+      subtitle: 'Ghi nhớ mỗi ngày — Kèm nguồn tài liệu đối chiếu quốc tế & Pháp luật',
       illustration: 'assets/events/cg_s1_teacher_support.png',
       mascotAvatar: 'teacher',
       mascotSprite: 'teacher_kind',
@@ -778,7 +778,7 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
                   onClick={onClose}
                   aria-label="Hoàn thành đọc sách"
                 >
-                  <span>Xong! Quay lại chơi game</span>
+                  <span>Xong! Quay lại trò chơi</span>
                   <ArrowRight size={16} />
                 </button>
               )}

@@ -74,7 +74,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             type="button"
             className="hud-icon-btn"
             onClick={() => setShowInfo(true)}
-            aria-label="Thông tin trò chơi và mục tiêu UNESCO SDGs"
+            aria-label="Thông tin trò chơi và các Mục tiêu Phát triển Bền vững"
           >
             <Info size={15} />
             <span>Giới thiệu</span>
@@ -395,7 +395,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                 <p style={{ margin: '6px 0 0', color: 'var(--text-secondary)' }}>
                   Người chơi liên tục thức dậy trong thân phận của những người khác nhau qua 7 ngày
                   ({TOTAL_SCENARIOS} tình huống thực tế), nhận ra rằng bất kỳ ai cũng có thể đối diện với hành vi
-                  quấy rối, body shaming hoặc xâm phạm quyền riêng tư.
+                  quấy rối, miệt thị ngoại hình hoặc xâm phạm quyền riêng tư.
                 </p>
               </div>
 
@@ -409,13 +409,13 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
               </div>
 
               <div className="surface-soft" style={{ padding: 14 }}>
-                <strong>3. Gắn kết Mục tiêu Phát triển Bền vững (UNESCO SDGs)</strong>
+                <strong>3. Gắn kết Mục tiêu Phát triển Bền vững (Liên Hợp Quốc)</strong>
                 <p style={{ margin: '6px 0 0', color: 'var(--text-secondary)' }}>
-                  Trò chơi đóng góp trực tiếp vào <strong>SDG 3</strong> (Sức khỏe tinh thần &amp; an
-                  toàn số), <strong>SDG 4</strong> (Giáo dục chất lượng &amp; môi trường học đường
-                  an toàn), <strong>SDG 5</strong> (Bình đẳng giới &amp; chống quấy rối),{' '}
-                  <strong>SDG 10</strong> (Giảm bất bình đẳng), <strong>SDG 11</strong> (Không gian
-                  đô thị an toàn) và <strong>SDG 16</strong> (Bảo vệ quyền riêng tư &amp; công lý).
+                  Trò chơi đóng góp trực tiếp vào <strong>Mục tiêu 3</strong> (Sức khỏe tinh thần &amp; an
+                  toàn số), <strong>Mục tiêu 4</strong> (Giáo dục chất lượng &amp; môi trường học đường
+                  an toàn), <strong>Mục tiêu 5</strong> (Bình đẳng giới &amp; chống quấy rối),{' '}
+                  <strong>Mục tiêu 10</strong> (Giảm bất bình đẳng), <strong>Mục tiêu 11</strong> (Không gian
+                  đô thị an toàn) và <strong>Mục tiêu 16</strong> (Bảo vệ quyền riêng tư &amp; công lý).
                 </p>
               </div>
             </div>

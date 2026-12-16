@@ -75,7 +75,7 @@ export const HANDBOOK_SECTIONS: HandbookSection[] = [
         ],
       },
       {
-        title: '3 đặc điểm nhận diện hành vi bắt nạt (UNICEF) & các hình thức',
+        title: '3 đặc điểm nhận diện hành vi bắt nạt (Quỹ Nhi đồng Liên Hợp Quốc) & các hình thức',
         bullets: [
           'Ý định: Có chủ đích gây tổn thương cho người khác.',
           'Sự lặp lại: Hành vi diễn ra nhiều lần hoặc có nguy cơ tiếp diễn.',
@@ -194,7 +194,7 @@ export const HANDBOOK_SECTIONS: HandbookSection[] = [
       {
         title: 'Bảo vệ bản thân trên không gian mạng',
         bullets: [
-          'Hạn chế công khai địa chỉ, số điện thoại, lịch trình; giữ bí mật mật khẩu & mã OTP.',
+          'Hạn chế công khai địa chỉ, số điện thoại, lịch trình; giữ bí mật mật khẩu & mã xác thực một lần.',
           'Cân nhắc kết bạn người lạ; ngừng tương tác, chụp/quay màn hình lưu đường dẫn & tên tài khoản khi bị đe dọa.',
           'Dùng nút Chặn & Báo cáo của nền tảng, báo cho người lớn và tuyệt đối không phát tán tiếp hình ảnh nhạy cảm.',
         ],
@@ -264,9 +264,9 @@ export const GOLDEN_RULES: string[] = [
 ];
 
 export const HANDBOOK_REFERENCES: string[] = [
-  'UNICEF Việt Nam: Bảo vệ trẻ em; Bắt nạt trực tuyến — Không gian ảo, tổn hại với trẻ là thật!; An toàn không gian mạng.',
+  'Quỹ Nhi đồng Liên Hợp Quốc tại Việt Nam: Bảo vệ trẻ em; Bắt nạt trực tuyến — Không gian ảo, tổn hại với trẻ là thật!; An toàn không gian mạng.',
   'Luật Trẻ em số 102/2016/QH13 (05/04/2016), Điều 21 về quyền bí mật đời sống riêng tư của trẻ em.',
   'Hiến pháp nước CHXHCN Việt Nam năm 2013 (Điều 21) & Bộ luật Dân sự số 91/2015/QH13 (Điều 38).',
   'Tổng đài Quốc gia Bảo vệ Trẻ em — Số điện thoại: 111.',
-  'Báo Tuổi Trẻ (“Khi con lớn dần, ranh giới yêu thương thay đổi?”) & VnExpress (“Sách hướng dẫn bố mẹ bảo vệ con khỏi bị quấy rối tình dục”).',
+  'Báo Tuổi Trẻ (“Khi con lớn dần, ranh giới yêu thương thay đổi?”) & Chuyên mục Gia đình (“Sách hướng dẫn bố mẹ bảo vệ con khỏi bị quấy rối tình dục”).',
 ];

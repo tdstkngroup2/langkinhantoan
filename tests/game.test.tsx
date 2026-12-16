@@ -205,6 +205,8 @@ describe('4-Page Website Spec v2.0 & Gameplay Flow (Integration)', () => {
     expect(screen.getByRole('heading', { name: /Hiểu về ranh giới/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Chủ động tìm kiếm hỗ trợ/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Một dự án – Hai cách tiếp cận/i })).toBeInTheDocument();
+    expect(screen.queryByText(/body\s*shaming/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Game online/i)).not.toBeInTheDocument();
 
     // Section 3: Hành trình 7 ngày
     expect(screen.getByRole('heading', { name: /Khám phá hành trình 7 ngày/i })).toBeInTheDocument();
@@ -229,7 +231,7 @@ describe('4-Page Website Spec v2.0 & Gameplay Flow (Integration)', () => {
     fireEvent.click(screen.getByRole('button', { name: /Tìm hiểu cẩm nang/i }));
     fireEvent.click(screen.getByRole('button', { name: /Mở cẩm nang/i }));
 
-    const pdfDialog = screen.getByRole('dialog', { name: /Trình xem PDF Cẩm nang/i });
+    const pdfDialog = screen.getByRole('dialog', { name: /Trình xem Cẩm nang/i });
     expect(pdfDialog).toBeInTheDocument();
 
     // Controls: always continuous vertical scroll (no view-mode toggle), zoom, download/close
@@ -239,13 +241,13 @@ describe('4-Page Website Spec v2.0 & Gameplay Flow (Integration)', () => {
     expect(screen.getByRole('button', { name: /Thu nhỏ/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Phóng to/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Vừa khung/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Tải PDF/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /Tải xuống/i })).toHaveAttribute(
       'href',
       expect.stringContaining('Cam-Nang-An-Toan-Lang-Kinh-Nho.pdf')
     );
 
-    fireEvent.click(screen.getByRole('button', { name: /Đóng trình xem PDF/i }));
-    expect(screen.queryByRole('dialog', { name: /Trình xem PDF Cẩm nang/i })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Đóng trình xem Cẩm nang/i }));
+    expect(screen.queryByRole('dialog', { name: /Trình xem Cẩm nang/i })).not.toBeInTheDocument();
   });
 
   it('launches playable 14-scenario game from Journey page, opens Notebook with Hotline 111, and enforces no-skip flow', () => {
@@ -274,7 +276,7 @@ describe('4-Page Website Spec v2.0 & Gameplay Flow (Integration)', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Tiếp theo: Xem góc nhìn 1/i }));
     expect(screen.getByText(/Đã quan sát: 1\/2 điểm/i)).toBeInTheDocument();
-    expect(screen.getByText(/Đang quan sát: Bàn học & Balo/i)).toBeInTheDocument();
+    expect(screen.getByText(/Đang quan sát: Bàn học & Ba lô/i)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Bước vào tình huống/i })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Tiếp theo: Xem góc nhìn 2/i }));

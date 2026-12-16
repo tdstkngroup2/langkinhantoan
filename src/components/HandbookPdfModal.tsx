@@ -233,7 +233,7 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
       } catch (err) {
         if (cancelled) return;
         setLoadError(
-          err instanceof Error ? err.message : 'Không thể khởi tạo trình kết xuất PDF.'
+          err instanceof Error ? err.message : 'Không thể khởi tạo trình hiển thị tài liệu.'
         );
         setIsLoading(false);
       }
@@ -374,9 +374,9 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
               <BookOpen size={18} />
             </div>
             <div className="pdf-viewer-title-group">
-              <span className="pdf-viewer-eyebrow">ẤN PHẨM PDF CHÍNH THỨC • NHÓM 2</span>
+              <span className="pdf-viewer-eyebrow">ẤN PHẨM CHÍNH THỨC • NHÓM 2</span>
               <h2 id="pdf-viewer-title" className="pdf-viewer-title">
-                Trình xem PDF Cẩm nang
+                Trình xem Cẩm nang
               </h2>
             </div>
           </div>
@@ -397,18 +397,18 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
               href={resolvedPdfUrl}
               download="Cam-Nang-An-Toan-Lang-Kinh-Nho.pdf"
               className="btn-ink btn-secondary pdf-btn-icon-label"
-              aria-label="Tải PDF"
-              title="Tải xuống tệp PDF"
+              aria-label="Tải xuống"
+              title="Tải xuống tài liệu Cẩm nang"
             >
               <Download size={15} />
-              <span className="pdf-hide-sm">Tải PDF</span>
+              <span className="pdf-hide-sm">Tải xuống</span>
             </a>
 
             <button
               type="button"
               className="btn-ink btn-primary"
               onClick={onClose}
-              aria-label="Đóng trình xem PDF"
+              aria-label="Đóng trình xem Cẩm nang"
             >
               <X size={16} />
               <span>Đóng</span>
@@ -417,7 +417,7 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
         </header>
 
         <div className="pdf-viewer-toolbar">
-          <nav className="pdf-page-pills" aria-label="Danh sách trang PDF">
+          <nav className="pdf-page-pills" aria-label="Danh sách trang Cẩm nang">
             {numPages > 0 ? (
               Array.from({ length: numPages }, (_, idx) => {
                 const pageNum = idx + 1;
@@ -435,7 +435,7 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
                 );
               })
             ) : (
-              <span className="pdf-toolbar-hint">Cẩm nang An Toàn — Lăng Kính Nhỏ (PDF)</span>
+              <span className="pdf-toolbar-hint">Cẩm nang An Toàn — Lăng Kính Nhỏ</span>
             )}
           </nav>
 
@@ -483,7 +483,7 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
           {isLoading && (
             <div className="pdf-state-card" role="status" aria-live="polite">
               <div className="pdf-spinner" aria-hidden="true" />
-              <strong>Đang tải Cẩm nang PDF...</strong>
+              <strong>Đang tải Cẩm nang...</strong>
               <p>
                 {loadProgress !== null && loadProgress > 0
                   ? `Đã tải ${loadProgress}% dữ liệu sách tranh`
@@ -502,7 +502,7 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
             <div className="pdf-fallback-wrapper">
               <div className="pdf-fallback-banner">
                 <span>
-                  Trình duyệt đang dùng chế độ tương thích để hiển thị PDF ({loadError}).
+                  Trình duyệt đang dùng chế độ tương thích để hiển thị tài liệu ({loadError}).
                 </span>
                 <a
                   href={resolvedPdfUrl}
@@ -511,12 +511,12 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
                   className="btn-ink btn-secondary"
                 >
                   <ExternalLink size={14} />
-                  <span>Mở tab mới</span>
+                  <span>Mở ở cửa sổ mới</span>
                 </a>
               </div>
               <iframe
                 src={resolvedPdfUrl}
-                title="Cẩm nang Lăng Kính An Toàn PDF"
+                title="Cẩm nang Lăng Kính An Toàn"
                 className="pdf-fallback-iframe"
               />
             </div>
@@ -547,7 +547,7 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
             className="btn-ink btn-secondary"
             disabled={currentPage <= 1 || numPages === 0}
             onClick={() => goToPage(currentPage - 1)}
-            aria-label="Trang PDF trước"
+            aria-label="Trang Cẩm nang trước"
           >
             <ArrowLeft size={16} />
             <span>Trang trước</span>
@@ -567,7 +567,7 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
             className="btn-ink btn-primary"
             disabled={numPages === 0 || currentPage >= numPages}
             onClick={() => goToPage(currentPage + 1)}
-            aria-label="Trang PDF sau"
+            aria-label="Trang Cẩm nang sau"
           >
             <span>Trang sau</span>
             <ArrowRight size={16} />

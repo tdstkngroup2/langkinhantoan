@@ -78,7 +78,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
           <button
             type="button"
             className="site-menu-toggle"
-            aria-label={menuOpen ? 'Đóng menu' : 'Mở menu điều hướng'}
+            aria-label={menuOpen ? 'Đóng bảng chọn' : 'Mở bảng chọn điều hướng'}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((prev) => !prev)}
           >
@@ -88,7 +88,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
       </div>
 
       {menuOpen && (
-        <nav className="site-nav-mobile" aria-label="Menu di động">
+        <nav className="site-nav-mobile" aria-label="Bảng chọn di động">
           {SITE_NAV_ITEMS.map((item) => {
             const isActive = activePage === item.id;
             return (

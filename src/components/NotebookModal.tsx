@@ -160,7 +160,7 @@ export const NotebookModal: React.FC<NotebookModalProps> = ({
                 }}
               >
                 Hãy hoàn thành các tình huống trong từng ngày để thu thập đầy đủ {TOTAL_SCENARIOS}{' '}
-                Thẻ Kiến Thức Tự Bảo Vệ. Bạn cũng có thể chuyển sang tab{' '}
+                Thẻ Kiến Thức Tự Bảo Vệ. Bạn cũng có thể chuyển sang mục{' '}
                 <strong>Cẩm Nang &amp; Tổng Đài 111</strong> để đọc tài liệu hướng dẫn đầy đủ bất cứ
                 lúc nào.
               </div>

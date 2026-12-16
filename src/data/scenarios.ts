@@ -41,7 +41,7 @@ export const DAYS: DayChapter[] = [
     personaRole: 'Học sinh THPT — Đối diện bạo lực mạng xã hội',
     personaSprite: 'havy_worried',
     wakeupBrief:
-      'Trên Facebook, TikTok, Instagram, một bức ảnh bình thường cũng có thể kéo theo những bình luận miệt thị ngoại hình hoặc bị kẻ lạ lấy hình ảnh trái phép để bêu rếu, xúc phạm nhân phẩm.',
+      'Trên các trang mạng xã hội, một bức ảnh bình thường cũng có thể kéo theo những bình luận miệt thị ngoại hình hoặc bị kẻ lạ lấy hình ảnh trái phép để bêu rếu, xúc phạm nhân phẩm.',
     sceneImage: 'assets/scenes/bg_bedroom_night.png',
     scenarioIds: ['s7', 's8'],
   },
@@ -52,7 +52,7 @@ export const DAYS: DayChapter[] = [
     personaRole: 'Học sinh — Bảo vệ sự riêng tư lúc ở nhà một mình',
     personaSprite: 'havy_worried',
     wakeupBrief:
-      'Từ tin nhắn đe dọa bằng ảnh chỉnh sửa AI trong phòng ngủ lúc nửa đêm, đến chiều cuối tuần ở nhà một mình học bài khi có người lạ mặc áo bảo hộ giục mở cổng.',
+      'Từ tin nhắn đe dọa bằng ảnh chỉnh sửa trí tuệ nhân tạo trong phòng ngủ lúc nửa đêm, đến chiều cuối tuần ở nhà một mình học bài khi có người lạ mặc áo bảo hộ giục mở cổng.',
     sceneImage: 'assets/scenes/bg_bedroom_night.png',
     scenarioIds: ['s9', 's10'],
   },
@@ -96,7 +96,7 @@ export const SCENARIOS: Scenario[] = [
     hotspots: [
       {
         id: 's1_desk',
-        label: 'Bàn học & Balo',
+        label: 'Bàn học & Ba lô',
         x: 24,
         y: 72,
         observation:
@@ -136,7 +136,7 @@ export const SCENARIOS: Scenario[] = [
         sprite: 'peer_girl_teasing',
         emotionLabel: 'Trêu chọc',
         stageSide: 'right',
-        text: 'Haha, đúng rồi! Chắc phải gọi là béo phì mới đúng!',
+        text: 'Ha ha, đúng rồi! Chắc phải gọi là béo phì mới đúng!',
       },
       {
         speaker: 'Huy',
@@ -260,7 +260,7 @@ export const SCENARIOS: Scenario[] = [
       },
     ],
     knowledgeCard: {
-      heading: 'Bảo vệ bản thân trước hành vi body shaming',
+      heading: 'Bảo vệ bản thân trước hành vi miệt thị ngoại hình',
       message:
         'Những lời trêu chọc về ngoại hình có thể gây tổn thương và ảnh hưởng đến sự tự tin của bạn. Bạn không cần phải thay đổi bản thân để làm hài lòng bất kỳ ai. Hãy chia sẻ sự việc với giáo viên, phụ huynh hoặc người đáng tin cậy để nhận được sự giúp đỡ. Đừng im lặng chịu đựng khi bị bắt nạt.',
       keyTips: [
@@ -268,7 +268,7 @@ export const SCENARIOS: Scenario[] = [
         'Hạn chế đôi co nóng nảy làm mâu thuẫn căng thẳng hơn.',
         'Tìm giáo viên chủ nhiệm, phụ huynh hoặc người đáng tin cậy để được bảo vệ kịp thời.',
       ],
-      sdgTag: 'SDG 10 — Giảm bất bình đẳng & Tôn trọng đa dạng',
+      sdgTag: 'Mục tiêu 10 — Giảm bất bình đẳng & Tôn trọng đa dạng',
     },
   },
   {
@@ -442,7 +442,7 @@ export const SCENARIOS: Scenario[] = [
         'Lên tiếng dứt khoát khi an toàn, đứng về phía người bị quấy rối.',
         'Không tự ý bóc phốt trên mạng xã hội gây ảnh hưởng quyền riêng tư; hãy báo giáo viên hoặc người có trách nhiệm.',
       ],
-      sdgTag: 'SDG 4 & 5 — Môi trường học đường an toàn & Bình đẳng giới',
+      sdgTag: 'Mục tiêu 4 & 5 — Môi trường học đường an toàn & Bình đẳng giới',
     },
   },
 
@@ -600,7 +600,7 @@ export const SCENARIOS: Scenario[] = [
         'Nhanh chóng rẽ vào nơi sáng đèn, đông người như cửa hàng tiện lợi hoặc chốt bảo vệ.',
         'Nhờ nhân viên hỗ trợ và gọi phụ huynh, người thân ra đón về an toàn.',
       ],
-      sdgTag: 'SDG 11 — Không gian đô thị & cộng đồng an toàn',
+      sdgTag: 'Mục tiêu 11 — Không gian đô thị & cộng đồng an toàn',
     },
   },
   {
@@ -657,7 +657,7 @@ export const SCENARIOS: Scenario[] = [
         sprite: 'dat_calm',
         emotionLabel: 'Lo lắng & Cảnh giác',
         stageSide: 'left',
-        text: 'Rõ ràng trên app báo đường chính thông thoáng, sao ông ấy lại rẽ vào lối tối om này? Lại còn hỏi mình có ở nhà một mình không nữa... Nếu ngồi im chờ xem sao thì quá nguy hiểm, mà cãi tay đôi trong xe kín thế này cũng bất lợi. Mình phải hành động ngay!',
+        text: 'Rõ ràng trên ứng dụng báo đường chính thông thoáng, sao ông ấy lại rẽ vào lối tối om này? Lại còn hỏi mình có ở nhà một mình không nữa... Nếu ngồi im chờ xem sao thì quá nguy hiểm, mà cãi tay đôi trong xe kín thế này cũng bất lợi. Mình phải hành động ngay!',
       },
       {
         speaker: 'Tài xế (Ông Lộc)',
@@ -717,7 +717,7 @@ export const SCENARIOS: Scenario[] = [
         sprite: 'dat_protective',
         emotionLabel: 'Bình tĩnh, dứt khoát',
         stageSide: 'left',
-        text: 'Alo bố à, con đang trên xe sắp rẽ ra ngã tư gần chỗ cửa hàng tiện lợi ngay gần nhà mình rồi ạ. Bố đứng sẵn ngoài cổng đón con nhé, con chia sẻ định vị trực tiếp cho bố rồi đấy!',
+        text: 'A-lô bố à, con đang trên xe sắp rẽ ra ngã tư gần chỗ cửa hàng tiện lợi ngay gần nhà mình rồi ạ. Bố đứng sẵn ngoài cổng đón con nhé, con chia sẻ định vị trực tiếp cho bố rồi đấy!',
       },
       {
         speaker: 'Bảo An',
@@ -743,11 +743,11 @@ export const SCENARIOS: Scenario[] = [
       message:
         'Khi sử dụng dịch vụ xe công nghệ, đặc biệt vào buổi tối, hãy luôn kiểm tra biển số xe, theo dõi sát lộ trình trên bản đồ và sử dụng tính năng chia sẻ chuyến đi cho người thân. Nếu phát hiện tài xế đi sai đường hoặc có dấu hiệu bất thường, hãy bình tĩnh gọi điện thông báo vị trí rõ ràng và yêu cầu xuống xe tại khu vực đông người, sáng đèn gần nhất.',
       keyTips: [
-        'Luôn kiểm tra biển số, theo dõi GPS và bật “Chia sẻ chuyến đi” cho gia đình.',
+        'Luôn kiểm tra biển số, theo dõi định vị và bật “Chia sẻ chuyến đi” cho gia đình.',
         'Tuyệt đối không tiết lộ việc bạn ở nhà một mình cho tài xế.',
         'Không ngồi im chờ đợi hay nhảy khỏi xe đang chạy nhanh; hãy gọi lớn báo vị trí cho người thân nghe thấy và xuống tại điểm sáng đèn đông người.',
       ],
-      sdgTag: 'SDG 11 — Không gian đô thị & giao thông công cộng an toàn',
+      sdgTag: 'Mục tiêu 11 — Không gian đô thị & giao thông công cộng an toàn',
     },
   },
 
@@ -771,7 +771,7 @@ export const SCENARIOS: Scenario[] = [
         y: 66,
         observation:
           'Bạn đang đứng chờ xe buýt, bất ngờ nhận ra một góc điện thoại đặt thấp hướng bất thường về phía chân và góc khuất.',
-        innerThought: 'Khoan đã... camera điện thoại kia đang mở và chĩa thẳng về phía mình!',
+        innerThought: 'Khoan đã... máy ảnh điện thoại kia đang mở và chĩa thẳng về phía mình!',
         isClue: true,
       },
       {
@@ -786,7 +786,7 @@ export const SCENARIOS: Scenario[] = [
       },
     ],
     introNarration:
-      'Nhân vật đang đứng chờ xe buýt, bỗng cảm thấy có chiếc điện thoại bất thường chĩa vào góc khuất hoặc chân. Quay lại thấy một kẻ đang cầm điện thoại mở sẵn camera hướng về phía mình.',
+      'Nhân vật đang đứng chờ xe buýt, bỗng cảm thấy có chiếc điện thoại bất thường chĩa vào góc khuất hoặc chân. Quay lại thấy một kẻ đang cầm điện thoại mở sẵn chế độ quay chụp hướng về phía mình.',
     dialogueLines: [
       {
         speaker: 'Hà Vy (Suy nghĩ)',
@@ -801,7 +801,7 @@ export const SCENARIOS: Scenario[] = [
     choices: [
       {
         id: 'A',
-        text: 'Giữ bình tĩnh, hô to thu hút sự chú ý của xung quanh, yêu cầu kiểm tra album ảnh và giữ nguyên hiện trạng.',
+        text: 'Giữ bình tĩnh, hô to thu hút sự chú ý của xung quanh, yêu cầu kiểm tra thư viện ảnh và giữ nguyên hiện trạng.',
         points: 10,
         outcome: 'Được mọi người hỗ trợ và có thể bảo vệ được bản thân.',
         isOptimal: true,
@@ -865,14 +865,14 @@ export const SCENARIOS: Scenario[] = [
         'Giữ nguyên hiện trạng chứng cứ thay vì tự giật/đập máy hay đăng ảnh “bóc phốt” thiếu kiểm soát.',
         'Nhanh chóng báo cho người quản lý địa điểm hoặc cơ quan công an.',
       ],
-      sdgTag: 'SDG 16 — Bảo vệ quyền cá nhân & Công lý',
+      sdgTag: 'Mục tiêu 16 — Bảo vệ quyền cá nhân & Công lý',
     },
   },
   {
     id: 's6',
     number: 6,
     day: 3,
-    title: 'Tình huống 6: Camera ẩn / thiết bị quay lén trong phòng thử đồ',
+    title: 'Tình huống 6: Máy quay ẩn / thiết bị quay lén trong phòng thử đồ',
     category: 'public_privacy',
     locationLabel: 'Trong không gian kín như phòng thử đồ, nhà vệ sinh',
     sceneImage: 'assets/scenes/bg_fitting_room.png',
@@ -887,7 +887,7 @@ export const SCENARIOS: Scenario[] = [
         y: 26,
         observation:
           'Phát hiện móc treo quần áo có gắn bóng đèn nhỏ nhấp nháy, hoặc khe hở/cục sạc đặt ngược hướng khả nghi chĩa thẳng vào không gian riêng tư.',
-        innerThought: 'Khoan đã! Đây rất có thể là camera ẩn ngụy trang!',
+        innerThought: 'Khoan đã! Đây rất có thể là máy quay ẩn ngụy trang!',
         isClue: true,
       },
       {
@@ -918,7 +918,7 @@ export const SCENARIOS: Scenario[] = [
     choices: [
       {
         id: 'A',
-        text: 'Tháo camera ẩn ra, đập nát thiết bị hoặc tiêu huỷ bằng cách xả nước vì không muốn bị quay video lại.',
+        text: 'Tháo máy quay ẩn ra, đập nát thiết bị hoặc tiêu huỷ bằng cách xả nước vì không muốn bị quay hình lại.',
         points: 2,
         outcome: 'Làm mất dấu vân tay và bằng chứng.',
         isOptimal: false,
@@ -937,13 +937,13 @@ export const SCENARIOS: Scenario[] = [
         text: 'Ghi lại đầy đủ bằng chứng đầy đủ, rời khỏi đó và báo cho cơ quan chức năng có thể xử lý.',
         points: 10,
         outcome:
-          'Có thể tìm ra được người đứng sau và xử lý camera này để tránh phát tán video.',
+          'Có thể tìm ra được người đứng sau và xử lý thiết bị quay lén này để tránh phát tán đoạn ghi hình.',
         isOptimal: true,
         riskLevel: 'safe',
       },
       {
         id: 'D',
-        text: 'Lấy giấy hoặc băng dính che ống kính camera lại, sau đó lặng lẽ rời đi và coi như chưa có chuyện gì xảy ra.',
+        text: 'Lấy giấy hoặc băng dính che ống kính máy quay lại, sau đó lặng lẽ rời đi và coi như chưa có chuyện gì xảy ra.',
         points: 0,
         outcome:
           'Không ngăn chặn được hành vi phạm pháp, kẻ gian sẽ tiếp tục quay lén nhiều nạn nhân khác mà không bị xử lý.',
@@ -961,7 +961,7 @@ export const SCENARIOS: Scenario[] = [
         sprite: 'havy_determined',
         emotionLabel: 'Trình báo rõ ràng',
         stageSide: 'left',
-        text: 'Tôi đã phát hiện 1 chiếc camera giấu kín trong phòng thay đồ này và đây là bằng chứng của tôi.',
+        text: 'Tôi đã phát hiện 1 chiếc máy quay giấu kín trong phòng thay đồ này và đây là bằng chứng của tôi.',
       },
       {
         speaker: 'Trung úy Phong (Công an phường)',
@@ -970,19 +970,19 @@ export const SCENARIOS: Scenario[] = [
         sprite: 'staff_helpful',
         emotionLabel: 'Tiếp nhận xử lý',
         stageSide: 'right',
-        text: 'Chúng tôi ghi nhận thông tin. Chúng tôi sẽ tiến hành tìm kiếm kẻ đứng sau và xử lý chiếc camera này. Đồng thời tăng cường cảnh báo các cửa hàng, quản lý nơi công cộng để tiến hành rà soát thường xuyên, tránh sự việc xấu xảy ra.',
+        text: 'Chúng tôi ghi nhận thông tin. Chúng tôi sẽ tiến hành tìm kiếm kẻ đứng sau và xử lý chiếc máy quay này. Đồng thời tăng cường cảnh báo các cửa hàng, quản lý nơi công cộng để tiến hành rà soát thường xuyên, tránh sự việc xấu xảy ra.',
       },
     ],
     knowledgeCard: {
-      heading: 'Bảo vệ quyền riêng tư khi phát hiện camera ẩn',
+      heading: 'Bảo vệ quyền riêng tư khi phát hiện máy quay ẩn',
       message:
-        'Khi phát hiện camera ẩn trong không gian kín riêng tư, bạn cần bảo vệ sự riêng tư của mình đầu tiên, rồi ghi lại bằng chứng và báo cơ quan chức năng. Hành động của bạn không những bảo vệ quyền riêng tư của bản thân, mà còn cho cả cộng đồng.',
+        'Khi phát hiện máy quay ẩn trong không gian kín riêng tư, bạn cần bảo vệ sự riêng tư của mình đầu tiên, rồi ghi lại bằng chứng và báo cơ quan chức năng. Hành động của bạn không những bảo vệ quyền riêng tư của bản thân, mà còn cho cả cộng đồng.',
       keyTips: [
         'Luôn kiểm tra móc treo đồ, ổ cắm, cục sạc, khe hở bất thường trong phòng thử đồ / nhà vệ sinh.',
         'Không tự ý tháo gỡ hay đập nát thiết bị làm hỏng dấu vân tay và chứng cứ.',
         'Chụp/quay ghi nhận vị trí nguyên trạng, rời khỏi phòng và trình báo cơ quan chức năng.',
       ],
-      sdgTag: 'SDG 16 — Quyền riêng tư & An toàn cộng đồng',
+      sdgTag: 'Mục tiêu 16 — Quyền riêng tư & An toàn cộng đồng',
     },
   },
 
@@ -993,7 +993,7 @@ export const SCENARIOS: Scenario[] = [
     day: 4,
     title: 'Tình huống 7: Miệt thị ngoại hình trên mạng xã hội',
     category: 'cyber_bullying',
-    locationLabel: 'Facebook, TikTok, Instagram — Phòng ngủ buổi tối',
+    locationLabel: 'Mạng xã hội — Phòng ngủ buổi tối',
     sceneImage: 'assets/scenes/bg_bedroom_night.png',
     dialogueScene: 'assets/events/cg_s6_bedroom_cry.png',
     resolutionScene: 'assets/events/cg_s8_evidence_mom.png',
@@ -1095,15 +1095,15 @@ export const SCENARIOS: Scenario[] = [
       },
     ],
     knowledgeCard: {
-      heading: 'Bảo vệ sức khỏe tinh thần trước body shaming trên mạng xã hội',
+      heading: 'Bảo vệ sức khỏe tinh thần trước miệt thị ngoại hình trên mạng xã hội',
       message:
-        'Khi bị công kích hoặc body shaming trên mạng xã hội, bạn không nên đôi co hay tự trách bản thân. Hãy giữ bình tĩnh, có thể lưu lại bằng chứng nếu muốn, sử dụng công cụ chặn, báo cáo của nền tảng và tìm kiếm sự đồng hành từ gia đình, thầy cô hoặc người đáng tin cậy.',
+        'Khi bị công kích hoặc miệt thị ngoại hình trên mạng xã hội, bạn không nên đôi co hay tự trách bản thân. Hãy giữ bình tĩnh, có thể lưu lại bằng chứng nếu muốn, sử dụng công cụ chặn, báo cáo của nền tảng và tìm kiếm sự đồng hành từ gia đình, thầy cô hoặc người đáng tin cậy.',
       keyTips: [
         'Không sa vào tranh cãi tay đôi trên mạng để tránh bị cắt ghép công kích ngược.',
-        'Chủ động Chặn (Block) & Báo cáo (Report) bình luận, tài khoản vi phạm.',
+        'Chủ động Chặn & Báo cáo bình luận, tài khoản vi phạm.',
         'Tâm sự với cha mẹ, bạn bè để giải tỏa áp lực và bảo vệ sức khỏe tinh thần.',
       ],
-      sdgTag: 'SDG 3 — Sức khỏe tinh thần & An toàn số',
+      sdgTag: 'Mục tiêu 3 — Sức khỏe tinh thần & An toàn số',
     },
   },
   {
@@ -1137,7 +1137,7 @@ export const SCENARIOS: Scenario[] = [
         observation:
           'Cuốn sổ ghi chú về quyền bất khả xâm phạm hình ảnh, danh dự cá nhân và quy trình lưu trữ chứng cứ số.',
         innerThought:
-          'Chụp ảnh màn hình, quay màn hình, lưu đường link và báo cáo kèm sự hỗ trợ của bố mẹ là hướng đi chắc chắn nhất.',
+          'Chụp ảnh màn hình, quay màn hình, lưu đường dẫn và báo cáo kèm sự hỗ trợ của bố mẹ là hướng đi chắc chắn nhất.',
         isClue: true,
       },
     ],
@@ -1166,7 +1166,7 @@ export const SCENARIOS: Scenario[] = [
       },
       {
         id: 'B',
-        text: 'Chửi rủa, xúc phạm người đăng bài, thuê hacker giúp mình truy cập vào tài khoản đó.',
+        text: 'Chửi rủa, xúc phạm người đăng bài, thuê kẻ xâm nhập trái phép giúp mình truy cập vào tài khoản đó.',
         points: 0,
         outcome:
           'Có thể bị báo cáo ngược lại về hành vi vi phạm tiêu chuẩn cộng đồng hoặc vướng vào các vấn đề pháp lý không đáng có.',
@@ -1202,7 +1202,7 @@ export const SCENARIOS: Scenario[] = [
         sprite: 'havy_determined',
         emotionLabel: 'Thu thập đầy đủ chứng cứ',
         stageSide: 'left',
-        text: 'Mẹ ơi, có kẻ xấu lấy hình ảnh của con trên mạng để cắt ghép, bêu rếu và xúc phạm nhân phẩm con. Lúc đầu con rất hoảng loạn định vào cãi nhau, nhưng cuối cùng con đã chụp lại toàn bộ màn hình bài viết, quay video lại trang cá nhân của kẻ đó, lưu lại đường link và đồng thời dùng tính năng báo cáo vi phạm trên mạng xã hội rồi ạ.',
+        text: 'Mẹ ơi, có kẻ xấu lấy hình ảnh của con trên mạng để cắt ghép, bêu rếu và xúc phạm nhân phẩm con. Lúc đầu con rất hoảng loạn định vào cãi nhau, nhưng cuối cùng con đã chụp lại toàn bộ màn hình bài viết, quay lại trang cá nhân của kẻ đó, lưu lại đường dẫn và đồng thời dùng tính năng báo cáo vi phạm trên mạng xã hội rồi ạ.',
       },
       {
         speaker: 'Mẹ (Cô Hương)',
@@ -1219,11 +1219,11 @@ export const SCENARIOS: Scenario[] = [
       message:
         'Khi bị sử dụng hình ảnh trái phép hoặc bêu rếu trên mạng, tuyệt đối không đôi co, chửi rủa hay thỏa hiệp. Hãy nhanh chóng lưu lại bằng chứng, sử dụng tính năng báo cáo của nền tảng và thông báo ngay cho người lớn hoặc cơ quan chức năng để được bảo vệ theo pháp luật.',
       keyTips: [
-        'Không trả tiền thỏa hiệp, không thuê hacker hay đôi co qua lại với tài khoản xấu.',
-        'Chụp ảnh màn hình, quay màn hình và lưu lại URL đường dẫn bài đăng + trang cá nhân.',
+        'Không trả tiền thỏa hiệp, không thuê kẻ xâm nhập trái phép hay đôi co qua lại với tài khoản xấu.',
+        'Chụp ảnh màn hình, quay màn hình và lưu lại đường dẫn bài đăng + trang cá nhân.',
         'Báo cáo vi phạm ngay trên nền tảng và cùng cha mẹ nộp đơn trình báo cơ quan công an.',
       ],
-      sdgTag: 'SDG 16 — Bảo vệ quyền cá nhân & Công lý',
+      sdgTag: 'Mục tiêu 16 — Bảo vệ quyền cá nhân & Công lý',
     },
   },
 
@@ -1246,8 +1246,8 @@ export const SCENARIOS: Scenario[] = [
         x: 68,
         y: 62,
         observation:
-          'Một tài khoản không xác định gửi tới loạt hình ảnh cá nhân đã bị chỉnh sửa bằng AI kèm lời đe dọa đếm ngược 24 giờ.',
-        innerThought: 'Hình ảnh này bị cắt ghép bằng AI! Nhưng nếu hắn phát tán lên mạng thì sao...',
+          'Một tài khoản không xác định gửi tới loạt hình ảnh cá nhân đã bị chỉnh sửa bằng trí tuệ nhân tạo kèm lời đe dọa đếm ngược 24 giờ.',
+        innerThought: 'Hình ảnh này bị cắt ghép bằng trí tuệ nhân tạo! Nhưng nếu hắn phát tán lên mạng thì sao...',
         isClue: true,
       },
       {
@@ -1262,10 +1262,10 @@ export const SCENARIOS: Scenario[] = [
       },
     ],
     introNarration:
-      'Thảo My đang nằm trên giường, lướt điện thoại sau một ngày học tập. Một thông báo tin nhắn từ tài khoản không xác định bất ngờ xuất hiện. Thảo My mở tin nhắn: một số hình ảnh cá nhân đã bị chỉnh sửa bằng AI được gửi đến kèm theo lời đe dọa phát tán.',
+      'Thảo My đang nằm trên giường, lướt điện thoại sau một ngày học tập. Một thông báo tin nhắn từ tài khoản không xác định bất ngờ xuất hiện. Thảo My mở tin nhắn: một số hình ảnh cá nhân đã bị chỉnh sửa bằng trí tuệ nhân tạo được gửi đến kèm theo lời đe dọa phát tán.',
     dialogueLines: [
       {
-        speaker: 'Nick ẩn danh (@bong_dem)',
+        speaker: 'Tài khoản ẩn danh (@bong_dem)',
         role: 'npc',
         avatarId: 'anonymous',
         sprite: 'anon_shadow',
@@ -1280,10 +1280,10 @@ export const SCENARIOS: Scenario[] = [
         sprite: 'havy_worried',
         emotionLabel: 'Hoang mang',
         stageSide: 'left',
-        text: 'Ai vậy? Mình không biết người này... Những hình ảnh này rõ ràng đã bị chỉnh sửa bằng AI. Nhưng nếu họ phát tán chúng lên mạng thì sao? Bạn bè, gia đình có thể hiểu lầm mình. Mình phải làm gì bây giờ?',
+        text: 'Ai vậy? Mình không biết người này... Những hình ảnh này rõ ràng đã bị chỉnh sửa bằng trí tuệ nhân tạo. Nhưng nếu họ phát tán chúng lên mạng thì sao? Bạn bè, gia đình có thể hiểu lầm mình. Mình phải làm gì bây giờ?',
       },
       {
-        speaker: 'Nick ẩn danh (@bong_dem)',
+        speaker: 'Tài khoản ẩn danh (@bong_dem)',
         role: 'npc',
         avatarId: 'anonymous',
         sprite: 'anon_shadow',
@@ -1369,7 +1369,7 @@ export const SCENARIOS: Scenario[] = [
       },
     ],
     knowledgeCard: {
-      heading: 'Ứng phó khi bị tống tiền, đe dọa bằng ảnh giả mạo AI',
+      heading: 'Ứng phó khi bị tống tiền, đe dọa bằng ảnh giả mạo trí tuệ nhân tạo',
       message:
         'Bạn không có trách nhiệm phải đáp ứng những yêu cầu của người đang đe dọa mình. Hãy lưu giữ bằng chứng, sử dụng chức năng báo cáo, chặn tài khoản và tìm kiếm sự hỗ trợ từ phụ huynh, giáo viên hoặc người đáng tin cậy. Đừng tự mình đối đầu với người đe dọa.',
       keyTips: [
@@ -1377,7 +1377,7 @@ export const SCENARIOS: Scenario[] = [
         'Không xóa tin nhắn kẻo mất dấu vết; hãy chụp màn hình lưu bằng chứng trước.',
         'Chặn, báo cáo tài khoản và chia sẻ ngay với cha mẹ hoặc thầy cô.',
       ],
-      sdgTag: 'SDG 5 & 16 — Chống bạo lực & tống tiền trên không gian số',
+      sdgTag: 'Mục tiêu 5 & 16 — Chống bạo lực & tống tiền trên không gian số',
     },
   },
   {
@@ -1416,7 +1416,7 @@ export const SCENARIOS: Scenario[] = [
       },
     ],
     introNarration:
-      'Chiều cuối tuần, bố mẹ đi vắng, Thảo My đang ở nhà một mình học bài. Bỗng có tiếng chuông cửa vang lên liên tục. Nhìn qua khe cửa hoặc camera, Thảo My thấy một người đàn ông mặc áo bảo hộ, đội mũ che kín mặt đang đứng ngoài cổng, tay cầm một tập giấy tờ.',
+      'Chiều cuối tuần, bố mẹ đi vắng, Thảo My đang ở nhà một mình học bài. Bỗng có tiếng chuông cửa vang lên liên tục. Nhìn qua khe cửa hoặc mắt thần, Thảo My thấy một người đàn ông mặc áo bảo hộ, đội mũ che kín mặt đang đứng ngoài cổng, tay cầm một tập giấy tờ.',
     dialogueLines: [
       {
         speaker: 'Người lạ (Xưng thợ sửa điện)',
@@ -1524,7 +1524,7 @@ export const SCENARIOS: Scenario[] = [
         'Nói vọng qua cửa kín rằng không tự mở được cửa khi chưa có người lớn.',
         'Gọi ngay cho bố mẹ để xác minh và báo hàng xóm tin cậy cùng quan sát giúp.',
       ],
-      sdgTag: 'SDG 16 — An toàn cá nhân & phòng chống xâm hại',
+      sdgTag: 'Mục tiêu 16 — An toàn cá nhân & phòng chống xâm hại',
     },
   },
 
@@ -1600,7 +1600,7 @@ export const SCENARIOS: Scenario[] = [
         id: 'A',
         text: 'Hùa cùng mọi người để ăn cơm vui vẻ.',
         points: 0,
-        outcome: 'Việc bị body shaming sẽ không chấm dứt hoàn toàn nếu mình không lên tiếng.',
+        outcome: 'Việc bị miệt thị ngoại hình sẽ không chấm dứt hoàn toàn nếu mình không lên tiếng.',
         isOptimal: false,
         riskLevel: 'danger',
       },
@@ -1654,13 +1654,13 @@ export const SCENARIOS: Scenario[] = [
     knowledgeCard: {
       heading: 'Bảo vệ ranh giới cá nhân một cách văn minh trong gia đình',
       message:
-        'Khi bị body shaming, việc im lặng hay phản ứng quá gay gắt đều không giải quyết được vấn đề. Hãy thẳng thắn bày tỏ cảm xúc của mình một cách lịch sự để mọi người hiểu và tôn trọng bạn.',
+        'Khi bị miệt thị ngoại hình, việc im lặng hay phản ứng quá gay gắt đều không giải quyết được vấn đề. Hãy thẳng thắn bày tỏ cảm xúc của mình một cách lịch sự để mọi người hiểu và tôn trọng bạn.',
       keyTips: [
         'Không cần cười hùa hay giận dỗi bỏ bữa mà chưa nói rõ cảm nhận.',
         'Dùng lời lẽ bình tĩnh, lịch sự nhưng dứt khoát đặt ranh giới về cơ thể.',
         'Bầu không khí gia đình sẽ tôn trọng hơn khi mọi người hiểu điều bạn không thoải mái.',
       ],
-      sdgTag: 'SDG 5 & 10 — Tôn trọng cá nhân & Giao tiếp phi bạo lực',
+      sdgTag: 'Mục tiêu 5 & 10 — Tôn trọng cá nhân & Giao tiếp phi bạo lực',
     },
   },
   {
@@ -1681,7 +1681,7 @@ export const SCENARIOS: Scenario[] = [
         x: 54,
         y: 66,
         observation:
-          'Bạn thân ngồi đối diện trông rất căng thẳng, tay cầm điện thoại muốn cho bạn xem chuyện đang làm cậu ấy stress.',
+          'Bạn thân ngồi đối diện trông rất căng thẳng, tay cầm điện thoại muốn cho bạn xem chuyện đang làm cậu ấy áp lực nặng nề.',
         innerThought: 'Cậu ấy cần được lắng nghe và chỉ cách giữ bằng chứng an toàn.',
         isClue: true,
       },
@@ -1707,7 +1707,7 @@ export const SCENARIOS: Scenario[] = [
         sprite: 'lan_uncomfortable',
         emotionLabel: 'Căng thẳng',
         stageSide: 'right',
-        text: 'Mày ơi, dạo này tao stress quá.',
+        text: 'Mày ơi, dạo này tao căng thẳng quá.',
       },
       {
         speaker: 'Châu Anh',
@@ -1785,7 +1785,7 @@ export const SCENARIOS: Scenario[] = [
         sprite: 'lan_relieved',
         emotionLabel: 'Nhẹ nhõm',
         stageSide: 'right',
-        text: 'Oke, tao đã làm xong hết rồi. Có cần phải làm gì nữa không nhỉ?',
+        text: 'Ừ, tao đã làm xong hết rồi. Có cần phải làm gì nữa không nhỉ?',
       },
       {
         speaker: 'Châu Anh',
@@ -1806,7 +1806,7 @@ export const SCENARIOS: Scenario[] = [
         'Chụp lưu bằng chứng tin nhắn, tài khoản trước khi Chặn & Báo cáo vi phạm.',
         'Động viên bạn chia sẻ với bố mẹ, thầy cô hoặc gọi Tổng đài 111 khi cần.',
       ],
-      sdgTag: 'SDG 3 & 16 — Hỗ trợ đồng đẳng & An toàn số',
+      sdgTag: 'Mục tiêu 3 & 16 — Hỗ trợ đồng đẳng & An toàn số',
     },
   },
 
@@ -1960,7 +1960,7 @@ export const SCENARIOS: Scenario[] = [
         'Đổi hướng ngay về phía cửa hàng sáng đèn, đông người và gọi điện báo rõ địa chỉ.',
         'Chờ trong khu vực có nhân viên/người lớn tới khi người thân đến đón.',
       ],
-      sdgTag: 'SDG 11 — An toàn di chuyển & Kỹ năng tự vệ tình huống',
+      sdgTag: 'Mục tiêu 11 — An toàn di chuyển & Kỹ năng tự vệ tình huống',
     },
   },
   {
@@ -2115,7 +2115,7 @@ export const SCENARIOS: Scenario[] = [
         'Dùng vật dụng cá nhân tạo khoảng cách, lớn tiếng kêu cứu tới quầy lễ tân / bảo vệ.',
         'Sự an toàn của bản thân luôn quan trọng hơn phép lịch sự với kẻ quấy rối.',
       ],
-      sdgTag: 'SDG 5 & 11 — Kỹ năng thoát hiểm & Bảo vệ bản thân',
+      sdgTag: 'Mục tiêu 5 & 11 — Kỹ năng thoát hiểm & Bảo vệ bản thân',
     },
   },
 ];

@@ -22,7 +22,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             Lăng Kính An Toàn là dự án của Nhóm 2 – ULIS, được thực hiện trong khuôn khổ môn học
             Tư duy Đổi mới Sáng tạo. Dự án hướng tới cách tiếp cận gần gũi, sinh động hơn nhằm
             giúp nữ sinh vị thành niên nhận diện những tình huống không an toàn như quấy rối, bắt
-            nạt, body shaming hay xâm phạm quyền riêng tư; từ đó hiểu về ranh giới cá nhân, lựa
+            nạt, miệt thị ngoại hình hay xâm phạm quyền riêng tư; từ đó hiểu về ranh giới cá nhân, lựa
             chọn cách ứng xử phù hợp và biết tìm kiếm sự hỗ trợ khi cần thiết.
           </p>
         </div>
@@ -79,7 +79,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 <Gamepad2 size={24} />
               </span>
               <div className="site-approach-copy">
-                <h4 className="site-approach-title">Game online</h4>
+                <h4 className="site-approach-title">Trò chơi trực tuyến</h4>
                 <p className="site-approach-desc">
                   Trải nghiệm 7 ngày, 14 tình huống qua hình thức nhập vai – giải đố.
                 </p>
@@ -88,7 +88,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                   className="site-inline-pill-link"
                   onClick={() => onNavigate('journey')}
                 >
-                  <span>Khám phá game</span>
+                  <span>Khám phá trò chơi</span>
                 </button>
               </div>
             </div>
