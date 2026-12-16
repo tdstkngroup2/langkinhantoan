@@ -214,6 +214,12 @@ describe('4-Page Website Spec v2.0 & Gameplay Flow (Integration)', () => {
     for (let d = 1; d <= 7; d++) {
       expect(screen.getByText(`Ngày ${d}`)).toBeInTheDocument();
     }
+    for (const day of DAYS) {
+      const words = day.shortTitle.trim().split(/\s+/);
+      expect(words.length).toBeGreaterThanOrEqual(3);
+      expect(words.length).toBeLessThanOrEqual(5);
+      expect(screen.getByText(day.shortTitle)).toBeInTheDocument();
+    }
     expect(screen.getByText(/Quan sát tình huống/i)).toBeInTheDocument();
 
     // Section 4: Cẩm nang
@@ -408,8 +414,8 @@ describe('4-Page Website Spec v2.0 & Gameplay Flow (Integration)', () => {
     fireEvent.click(screen.getByRole('button', { name: /Chọn ngày khác \(Đã xong Ngày 3\)/i }));
 
     // Day 3 card now shows the "Đã xong" tick tag, while Day 1 does not
-    const updatedDay3Btn = screen.getByRole('button', { name: /^Ngày 3 —/i });
-    const day1Btn = screen.getByRole('button', { name: /^Ngày 1 —/i });
+    const updatedDay3Btn = screen.getByRole('button', { name: /^Ngày 3:/i });
+    const day1Btn = screen.getByRole('button', { name: /^Ngày 1:/i });
     expect(updatedDay3Btn).toHaveTextContent(/Đã xong/i);
     expect(day1Btn).not.toHaveTextContent(/Đã xong/i);
   });

@@ -2491,10 +2491,10 @@ html {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 26px 10px 14px;
-  min-height: 126px;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 24px 10px 13px;
+  min-height: 146px;
   border-radius: 20px;
   border: 1.5px solid var(--border-portal);
   box-shadow: var(--shadow-portal), inset 0 1px 0 rgba(255, 255, 255, 0.65);
@@ -2567,6 +2567,14 @@ html {
   display: grid;
   place-items: center;
   color: var(--text-primary);
+}
+
+.site-day-short-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--text-primary);
+  text-wrap: balance;
 }
 
 .site-day-done-tag {

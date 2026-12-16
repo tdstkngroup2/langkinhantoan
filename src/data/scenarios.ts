@@ -4,6 +4,7 @@ export const DAYS: DayChapter[] = [
   {
     day: 1,
     title: 'Ngày 1: Lớp học và những lời "đùa cho vui"',
+    shortTitle: 'Lời đùa nơi lớp học',
     personaName: 'Minh Anh',
     personaRole: 'Học sinh THCS — Góc nhìn thứ nhất trong lớp học',
     personaSprite: 'minhanh_sad',
@@ -15,6 +16,7 @@ export const DAYS: DayChapter[] = [
   {
     day: 2,
     title: 'Ngày 2: Đường về chiều muộn & chuyến xe buổi tối',
+    shortTitle: 'An toàn trên đường về',
     personaName: 'Đạt & Bảo An',
     personaRole: 'Đồng hành cùng Lan tan trường & Bảo An đi xe công nghệ buổi tối',
     personaSprite: 'dat_calm',
@@ -26,6 +28,7 @@ export const DAYS: DayChapter[] = [
   {
     day: 3,
     title: 'Ngày 3: Góc khuất nơi công cộng & phòng thử đồ',
+    shortTitle: 'Góc khuất nơi công cộng',
     personaName: 'Hà Vy',
     personaRole: 'Học sinh THPT — Di chuyển & mua sắm nơi công cộng',
     personaSprite: 'havy_determined',
@@ -37,6 +40,7 @@ export const DAYS: DayChapter[] = [
   {
     day: 4,
     title: 'Ngày 4: Miệt thị & quấy rối trên không gian mạng',
+    shortTitle: 'An toàn không gian mạng',
     personaName: 'Gia Hân',
     personaRole: 'Học sinh THPT — Đối diện bạo lực mạng xã hội',
     personaSprite: 'havy_worried',
@@ -48,6 +52,7 @@ export const DAYS: DayChapter[] = [
   {
     day: 5,
     title: 'Ngày 5: Tin nhắn đe dọa & người lạ gõ cửa nhà',
+    shortTitle: 'Khi ở nhà một mình',
     personaName: 'Thảo My',
     personaRole: 'Học sinh — Bảo vệ sự riêng tư lúc ở nhà một mình',
     personaSprite: 'havy_worried',
@@ -59,6 +64,7 @@ export const DAYS: DayChapter[] = [
   {
     day: 6,
     title: 'Ngày 6: Từ bữa cơm gia đình đến quán cà phê quen',
+    shortTitle: 'Gia đình và bạn thân',
     personaName: 'Cái N. & Châu Anh',
     personaRole: 'Bảo vệ ranh giới trong gia đình & lắng nghe bạn thân Khánh Linh',
     personaSprite: 'minhanh_firm',
@@ -70,6 +76,7 @@ export const DAYS: DayChapter[] = [
   {
     day: 7,
     title: 'Ngày 7: Con ngõ tối và thang máy đóng kín',
+    shortTitle: 'Ngõ tối và thang máy',
     personaName: 'Linh Chi',
     personaRole: 'Học sinh đi học thêm về muộn',
     personaSprite: 'lan_scared',

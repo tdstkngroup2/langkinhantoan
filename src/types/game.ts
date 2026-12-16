@@ -112,6 +112,7 @@ export interface Scenario {
 export interface DayChapter {
   day: number;
   title: string;
+  shortTitle: string;
   personaName: string;
   personaRole: string;
   personaSprite?: CharacterSpriteId;

@@ -54,6 +54,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({
         <div className="site-days-grid">
           {DAY_CARDS.map(({ day, label, tone, Icon }) => {
             const chapter = DAYS.find((d) => d.day === day);
+            const shortTitle = chapter?.shortTitle ?? label;
             const scenarioIds = chapter?.scenarioIds ?? [];
             const doneCount = scenarioIds.filter((id) =>
               completedScenarioIds.includes(id)
@@ -67,13 +68,16 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({
                 className={`site-day-card ${tone}${isDone ? ' is-done' : ''}`}
                 onClick={() => onStartDay(day)}
                 aria-label={
-                  isDone ? `${label} — Đã xong, bấm để chơi lại` : `${label} — Chọn chơi`
+                  isDone
+                    ? `${label}: ${shortTitle} — Đã xong, bấm để chơi lại`
+                    : `${label}: ${shortTitle} — Chọn chơi`
                 }
               >
                 <span className="site-day-floating-tab">{label}</span>
                 <div className="site-day-icon-plain" aria-hidden="true">
-                  <Icon size={34} strokeWidth={1.75} />
+                  <Icon size={28} strokeWidth={1.75} />
                 </div>
+                <span className="site-day-short-title">{shortTitle}</span>
                 {isDone ? (
                   <span className="site-day-done-tag">
                     <Check size={12} strokeWidth={3} aria-hidden="true" />
