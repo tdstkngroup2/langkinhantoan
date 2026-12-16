@@ -11,6 +11,7 @@ import { AboutPage } from './components/pages/AboutPage';
 import { HandbookPage } from './components/pages/HandbookPage';
 import { HomePage } from './components/pages/HomePage';
 import { JourneyPage } from './components/pages/JourneyPage';
+import { SCENARIOS } from './data/scenarios';
 import { ChoiceOption, SavedProgress } from './types/game';
 import {
   RouteState,
@@ -134,6 +135,22 @@ export const App: React.FC = () => {
     navigateToRoute({ mode: 'play', page: 'journey' });
   };
 
+  const handleStartDay = (dayNumber: number) => {
+    soundEngine.playTap();
+    const startIndex = SCENARIOS.findIndex((s) => s.day === dayNumber);
+    setProgress((prev) => ({
+      ...prev,
+      currentScenarioIndex: startIndex >= 0 ? startIndex : 0,
+    }));
+    navigateToRoute({ mode: 'play', page: 'journey' });
+  };
+
+  const handleBackToJourney = () => {
+    soundEngine.playTap();
+    navigateToRoute({ mode: 'site', page: 'journey' });
+    requestAnimationFrame(() => scrollToSection('journey', false));
+  };
+
   const handleRecordFirstAttempt = (scenarioId: string, choice: ChoiceOption) => {
     setProgress((prev) => {
       if (typeof prev.firstAttemptPoints[scenarioId] === 'number') {
@@ -214,7 +231,11 @@ export const App: React.FC = () => {
 
             <div className="site-band-cream">
               <div className="site-container">
-                <JourneyPage onStartDayOne={handleStartNew} />
+                <JourneyPage
+                  completedScenarioIds={progress.completedScenarioIds}
+                  onStartDay={handleStartDay}
+                  onStartDayOne={() => handleStartDay(1)}
+                />
               </div>
             </div>
 
@@ -249,6 +270,7 @@ export const App: React.FC = () => {
           onAdvanceScenario={handleAdvanceScenario}
           onFinishGame={() => navigateToRoute({ mode: 'end', page: 'journey' })}
           onBackHome={handleBackHome}
+          onBackToJourney={handleBackToJourney}
           onOpenNotebook={() => setNotebookOpen(true)}
           onToggleSound={handleToggleSound}
         />

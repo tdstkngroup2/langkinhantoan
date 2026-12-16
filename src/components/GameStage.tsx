@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  Calendar,
   CheckCircle2,
   Eye,
   Home,
@@ -38,6 +39,7 @@ interface GameStageProps {
   onAdvanceScenario: (nextIndex: number) => void;
   onFinishGame: () => void;
   onBackHome: () => void;
+  onBackToJourney: () => void;
   onOpenNotebook: () => void;
   onToggleSound: () => void;
 }
@@ -50,6 +52,7 @@ export const GameStage: React.FC<GameStageProps> = ({
   onAdvanceScenario,
   onFinishGame,
   onBackHome,
+  onBackToJourney,
   onOpenNotebook,
   onToggleSound,
 }) => {
@@ -60,6 +63,11 @@ export const GameStage: React.FC<GameStageProps> = ({
   );
 
   const isFirstScenarioOfDay = dayChapter.scenarioIds[0] === scenario.id;
+  const isLastScenarioOfDay =
+    dayChapter.scenarioIds[dayChapter.scenarioIds.length - 1] === scenario.id;
+  const allScenariosCompleted = SCENARIOS.every((s) =>
+    progress.completedScenarioIds.includes(s.id)
+  );
 
   const [phase, setPhase] = useState<ScenarioPhase>(
     isFirstScenarioOfDay ? 'day_intro' : 'explore'
@@ -294,6 +302,16 @@ export const GameStage: React.FC<GameStageProps> = ({
           >
             <Home size={15} />
             <span>Trang chủ</span>
+          </button>
+
+          <button
+            type="button"
+            className="hud-icon-btn"
+            onClick={onBackToJourney}
+            aria-label="Quay lại chọn ngày"
+          >
+            <Calendar size={15} />
+            <span>Chọn ngày</span>
           </button>
 
           <div className="hud-status-chip">
@@ -1016,14 +1034,33 @@ export const GameStage: React.FC<GameStageProps> = ({
               </ul>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: isLastScenarioOfDay ? 'space-between' : 'flex-end',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: 10,
+              }}
+            >
+              {isLastScenarioOfDay && (
+                <button
+                  type="button"
+                  className="btn-ink btn-secondary"
+                  onClick={onBackToJourney}
+                >
+                  <Calendar size={16} />
+                  <span>Chọn ngày khác (Đã xong Ngày {scenario.day})</span>
+                </button>
+              )}
+
               <button
                 type="button"
                 className="btn-ink btn-primary"
-                onClick={handleNextScenario}
+                onClick={allScenariosCompleted ? onFinishGame : handleNextScenario}
               >
                 <span>
-                  {scenarioIndex + 1 >= SCENARIOS.length
+                  {allScenariosCompleted || scenarioIndex + 1 >= SCENARIOS.length
                     ? 'Xem Tổng kết Hành trình 7 Ngày'
                     : `Sang Tình huống ${scenario.number + 1}`}
                 </span>

@@ -2479,18 +2479,29 @@ html {
   gap: 13px;
 }
 
+.site-days-helper {
+  margin: 6px 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
 .site-day-card {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 26px 10px 20px;
-  min-height: 110px;
+  gap: 8px;
+  padding: 26px 10px 14px;
+  min-height: 126px;
   border-radius: 20px;
   border: 1.5px solid var(--border-portal);
   box-shadow: var(--shadow-portal), inset 0 1px 0 rgba(255, 255, 255, 0.65);
   text-align: center;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-spring),
+    box-shadow var(--dur-fast) ease, border-color var(--dur-fast) ease;
 }
 
 .site-day-card:nth-child(odd) {
@@ -2499,6 +2510,21 @@ html {
 
 .site-day-card:nth-child(even) {
   transform: rotate(1deg);
+}
+
+.site-day-card:hover {
+  transform: translateY(-4px) rotate(0deg);
+  border-color: var(--border-ink);
+  box-shadow: 0 4px 0 var(--raw-ink-900), 0 12px 24px rgba(61, 44, 41, 0.14);
+}
+
+.site-day-card:active {
+  transform: translateY(-1px) rotate(0deg);
+}
+
+.site-day-card.is-done {
+  border: 2px solid var(--status-safe);
+  box-shadow: 0 3px 0 rgba(35, 107, 77, 0.35), var(--shadow-portal);
 }
 
 .site-day-card.is-blush {
@@ -2541,6 +2567,41 @@ html {
   display: grid;
   place-items: center;
   color: var(--text-primary);
+}
+
+.site-day-done-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: var(--raw-radius-pill);
+  background-color: var(--status-safe);
+  color: var(--text-on-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: 0 1.5px 0 rgba(26, 84, 60, 0.45);
+}
+
+.site-day-progress-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--raw-radius-pill);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--status-warn);
+  color: var(--status-warn);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.site-day-hint-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  opacity: 0.78;
 }
 
 .site-journey-overview {

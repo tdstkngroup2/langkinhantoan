@@ -356,4 +356,61 @@ describe('4-Page Website Spec v2.0 & Gameplay Flow (Integration)', () => {
     expect(screen.getByText(/Trang 1 \/ 12/i)).toBeInTheDocument();
     expect(screen.getByText(/Trang 12 \/ 12/i)).toBeInTheDocument();
   });
+
+  it('allows selecting any individual day to play and shows a done tick tag once that day is completed', () => {
+    render(<App />);
+
+    // Pick Day 3 directly from the 7-day strip
+    const day3Btn = screen.getByRole('button', { name: /Ngày 3/i });
+    expect(day3Btn).toBeInTheDocument();
+    expect(day3Btn).not.toHaveTextContent(/Đã xong/i);
+    fireEvent.click(day3Btn);
+
+    // Lands directly on Day 3 intro (Scenario 5 of 14)
+    expect(screen.getByText(/Ngày 3\/7 • Tình huống 5\/14/i)).toBeInTheDocument();
+    expect(screen.getByText(/Ngày 3: Góc khuất nơi công cộng & phòng thử đồ/i)).toBeInTheDocument();
+
+    // Helper to complete current scenario from current phase through resolution
+    const completeCurrentScenario = (optimalChoicePattern: RegExp) => {
+      const startExplore = screen.queryByRole('button', { name: /Quan sát bối cảnh xung quanh/i });
+      if (startExplore) {
+        fireEvent.click(startExplore);
+      }
+
+      // Inspect all hotspots sequentially
+      for (let step = 1; step <= 4; step++) {
+        const nextSpot = screen.queryByRole('button', {
+          name: new RegExp(`Tiếp theo: Xem góc nhìn ${step}`, 'i'),
+        });
+        if (!nextSpot) break;
+        fireEvent.click(nextSpot);
+      }
+
+      fireEvent.click(screen.getByRole('button', { name: /Bước vào tình huống/i }));
+
+      // Step through narration + all dialogue lines
+      while (screen.queryByRole('button', { name: /Tiếp tục/i })) {
+        fireEvent.click(screen.getByRole('button', { name: /Tiếp tục/i }));
+      }
+      fireEvent.click(screen.getByRole('button', { name: /Đưa ra lựa chọn/i }));
+
+      // Pick optimal choice -> resolution
+      fireEvent.click(screen.getByRole('button', { name: optimalChoicePattern }));
+      fireEvent.click(screen.getByRole('button', { name: /Xem diễn biến xử lý an toàn/i }));
+    };
+
+    // Complete Scenario 5 -> advance to Scenario 6 -> complete Scenario 6
+    completeCurrentScenario(/hô to thu hút sự chú ý/i);
+    fireEvent.click(screen.getByRole('button', { name: /Sang Tình huống 6/i }));
+    completeCurrentScenario(/Ghi lại đầy đủ bằng chứng/i);
+
+    // Return to day selection from end of Day 3
+    fireEvent.click(screen.getByRole('button', { name: /Chọn ngày khác \(Đã xong Ngày 3\)/i }));
+
+    // Day 3 card now shows the "Đã xong" tick tag, while Day 1 does not
+    const updatedDay3Btn = screen.getByRole('button', { name: /^Ngày 3 —/i });
+    const day1Btn = screen.getByRole('button', { name: /^Ngày 1 —/i });
+    expect(updatedDay3Btn).toHaveTextContent(/Đã xong/i);
+    expect(day1Btn).not.toHaveTextContent(/Đã xong/i);
+  });
 });

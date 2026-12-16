@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Backpack,
+  Check,
   Heart,
   Lightbulb,
   MessageCircle,
@@ -10,10 +11,13 @@ import {
   Smartphone,
   Sprout,
 } from 'lucide-react';
+import { DAYS } from '../../data/scenarios';
 import { assetUrl } from '../../utils/assets';
 import { TitleCoralSpark } from '../BotanicalAccents';
 
 interface JourneyPageProps {
+  completedScenarioIds: string[];
+  onStartDay: (dayNumber: number) => void;
   onStartDayOne: () => void;
 }
 
@@ -27,7 +31,11 @@ const DAY_CARDS = [
   { day: 7, label: 'Ngày 7', tone: 'is-sage', Icon: Sprout },
 ] as const;
 
-export const JourneyPage: React.FC<JourneyPageProps> = ({ onStartDayOne }) => {
+export const JourneyPage: React.FC<JourneyPageProps> = ({
+  completedScenarioIds,
+  onStartDay,
+  onStartDayOne,
+}) => {
   return (
     <section id="hanh-trinh-7-ngay" className="site-section" aria-labelledby="journey-title">
       <div className="site-journey-header">
@@ -36,19 +44,51 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ onStartDayOne }) => {
           <TitleCoralSpark />
         </h2>
         <p className="site-page-italic-sub">Mỗi ngày là một góc nhìn mới</p>
+        <p className="site-days-helper">
+          Bấm chọn bất kỳ ngày nào bên dưới để chơi riêng từng ngày
+        </p>
       </div>
 
       <div className="site-days-track-wrap" aria-label="Bảy ngày trong hành trình">
         <div className="site-days-connector" aria-hidden="true" />
         <div className="site-days-grid">
-          {DAY_CARDS.map(({ day, label, tone, Icon }) => (
-            <div key={day} className={`site-day-card ${tone}`}>
-              <span className="site-day-floating-tab">{label}</span>
-              <div className="site-day-icon-plain" aria-hidden="true">
-                <Icon size={34} strokeWidth={1.75} />
-              </div>
-            </div>
-          ))}
+          {DAY_CARDS.map(({ day, label, tone, Icon }) => {
+            const chapter = DAYS.find((d) => d.day === day);
+            const scenarioIds = chapter?.scenarioIds ?? [];
+            const doneCount = scenarioIds.filter((id) =>
+              completedScenarioIds.includes(id)
+            ).length;
+            const isDone = scenarioIds.length > 0 && doneCount === scenarioIds.length;
+
+            return (
+              <button
+                key={day}
+                type="button"
+                className={`site-day-card ${tone}${isDone ? ' is-done' : ''}`}
+                onClick={() => onStartDay(day)}
+                aria-label={
+                  isDone ? `${label} — Đã xong, bấm để chơi lại` : `${label} — Chọn chơi`
+                }
+              >
+                <span className="site-day-floating-tab">{label}</span>
+                <div className="site-day-icon-plain" aria-hidden="true">
+                  <Icon size={34} strokeWidth={1.75} />
+                </div>
+                {isDone ? (
+                  <span className="site-day-done-tag">
+                    <Check size={12} strokeWidth={3} aria-hidden="true" />
+                    <span>Đã xong</span>
+                  </span>
+                ) : doneCount > 0 ? (
+                  <span className="site-day-progress-tag">
+                    {doneCount}/{scenarioIds.length} tình huống
+                  </span>
+                ) : (
+                  <span className="site-day-hint-tag">Chọn chơi</span>
+                )}
+              </button>
+            );
+          })}
         </div>
       </div>
 
