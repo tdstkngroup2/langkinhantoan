@@ -192,6 +192,25 @@ describe('4-Page Website Spec v2.0 & Gameplay Flow (Integration)', () => {
       screen.getByText(/Sản phẩm cuối kỳ môn Tư duy Đổi mới Sáng tạo – ULIS \| Nhóm 2/i)
     ).toBeInTheDocument();
 
+    // Footer includes project info, contact, emergency hotline 111, and interactive terms/privacy dialogs
+    const footer = screen.getByRole('contentinfo');
+    expect(footer).toHaveTextContent(/tdstkngroup2@gmail\.com/i);
+    expect(footer).toHaveTextContent(/111/);
+    const termsBtn = screen.getByRole('button', { name: /Điều khoản sử dụng/i });
+    const privacyBtn = screen.getByRole('button', { name: /Chính sách bảo mật/i });
+    expect(termsBtn).toBeInTheDocument();
+    expect(privacyBtn).toBeInTheDocument();
+
+    fireEvent.click(termsBtn);
+    expect(screen.getByRole('dialog', { name: /Điều khoản sử dụng/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Đóng thông tin pháp lý/i }));
+    expect(screen.queryByRole('dialog', { name: /Điều khoản sử dụng/i })).not.toBeInTheDocument();
+
+    fireEvent.click(privacyBtn);
+    expect(screen.getByRole('dialog', { name: /Chính sách bảo mật/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Đóng thông tin pháp lý/i }));
+    expect(screen.queryByRole('dialog', { name: /Chính sách bảo mật/i })).not.toBeInTheDocument();
+
     // Header nav anchor links + active state switching
     const homeNav = screen.getByRole('navigation', { name: /Điều hướng chính/i });
     expect(homeNav.querySelector('[aria-current="page"]')?.textContent).toBe('Trang chủ');

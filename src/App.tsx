@@ -257,7 +257,17 @@ export const App: React.FC = () => {
             </div>
           </main>
 
-          <SiteFooter onNavigate={handleNavigatePage} />
+          <SiteFooter
+            onNavigate={handleNavigatePage}
+            onOpenPdfViewer={() => {
+              soundEngine.playTap();
+              setHandbookPdfOpen(true);
+            }}
+            onOpenInteractiveBook={() => {
+              soundEngine.playTap();
+              setHandbookOpen(true);
+            }}
+          />
         </div>
       )}
 
