@@ -2871,6 +2871,24 @@ html {
   flex-shrink: 0;
 }
 
+.site-toc-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.site-toc-page-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 9999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
 .site-toc-chevron {
   color: var(--text-muted);
   flex-shrink: 0;

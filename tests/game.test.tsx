@@ -273,6 +273,12 @@ describe('4-Page Website Spec v2.0 & Gameplay Flow (Integration)', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Đóng trình xem Cẩm nang/i }));
     expect(screen.queryByRole('dialog', { name: /Trình xem Cẩm nang/i })).not.toBeInTheDocument();
+
+    // Clicking any item in "Danh mục nội dung" opens the built-in viewer (not the old 12-page modal)
+    fireEvent.click(screen.getByRole('button', { name: /Hiểu về ranh giới cá nhân/i }));
+    expect(screen.getByRole('dialog', { name: /Trình xem Cẩm nang/i })).toBeInTheDocument();
+    expect(screen.queryByText(/Cuốn Sách Cẩm Nang Lăng Kính An Toàn/i)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Đóng trình xem Cẩm nang/i }));
   });
 
   it('launches playable 14-scenario game from Journey page, opens Notebook with Hotline 111, and enforces no-skip flow', () => {

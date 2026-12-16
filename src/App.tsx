@@ -38,6 +38,13 @@ export const App: React.FC = () => {
   const [notebookOpen, setNotebookOpen] = useState(false);
   const [handbookOpen, setHandbookOpen] = useState(false);
   const [handbookPdfOpen, setHandbookPdfOpen] = useState(false);
+  const [handbookPdfPage, setHandbookPdfPage] = useState(1);
+
+  const openPdfViewer = (initialPage = 1) => {
+    soundEngine.playTap();
+    setHandbookPdfPage(initialPage);
+    setHandbookPdfOpen(true);
+  };
 
   useEffect(() => {
     soundEngine.setEnabled(progress.soundEnabled);
@@ -242,10 +249,7 @@ export const App: React.FC = () => {
             <div className="site-band-warm site-band-last">
               <div className="site-container">
                 <HandbookPage
-                  onOpenPdfViewer={() => {
-                    soundEngine.playTap();
-                    setHandbookPdfOpen(true);
-                  }}
+                  onOpenPdfViewer={openPdfViewer}
                   onOpenInteractiveBook={() => {
                     soundEngine.playTap();
                     setHandbookOpen(true);
@@ -259,10 +263,7 @@ export const App: React.FC = () => {
 
           <SiteFooter
             onNavigate={handleNavigatePage}
-            onOpenPdfViewer={() => {
-              soundEngine.playTap();
-              setHandbookPdfOpen(true);
-            }}
+            onOpenPdfViewer={() => openPdfViewer(1)}
             onOpenInteractiveBook={() => {
               soundEngine.playTap();
               setHandbookOpen(true);
@@ -308,6 +309,7 @@ export const App: React.FC = () => {
 
       <HandbookPdfModal
         isOpen={handbookPdfOpen}
+        initialPage={handbookPdfPage}
         onClose={() => setHandbookPdfOpen(false)}
       />
     </>

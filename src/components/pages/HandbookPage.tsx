@@ -10,15 +10,15 @@ import {
 import { assetUrl } from '../../utils/assets';
 
 interface HandbookPageProps {
-  onOpenPdfViewer: () => void;
+  onOpenPdfViewer: (initialPage?: number) => void;
   onOpenInteractiveBook: () => void;
 }
 
 const HANDBOOK_TOC = [
-  { title: 'Hiểu về ranh giới cá nhân', color: '#D97970' },
-  { title: 'Nhận diện nguy cơ và tình huống không an toàn', color: '#D9922B' },
-  { title: 'Ứng xử an toàn & không gian mạng', color: '#4C8C6B' },
-  { title: 'Khi cần tìm kiếm sự giúp đỡ & 10 nguyên tắc', color: '#2D5C7C' },
+  { title: 'Hiểu về ranh giới cá nhân', color: '#D97970', pdfPage: 4 },
+  { title: 'Nhận diện nguy cơ và tình huống không an toàn', color: '#D9922B', pdfPage: 2 },
+  { title: 'Ứng xử an toàn & không gian mạng', color: '#4C8C6B', pdfPage: 5 },
+  { title: 'Khi cần tìm kiếm sự giúp đỡ & 10 nguyên tắc', color: '#2D5C7C', pdfPage: 6 },
 ];
 
 export const HandbookPage: React.FC<HandbookPageProps> = ({
@@ -76,7 +76,7 @@ export const HandbookPage: React.FC<HandbookPageProps> = ({
                   <button
                     type="button"
                     className="site-toc-row-btn"
-                    onClick={onOpenInteractiveBook}
+                    onClick={() => onOpenPdfViewer(item.pdfPage)}
                   >
                     <span className="site-toc-left">
                       <span
@@ -86,7 +86,10 @@ export const HandbookPage: React.FC<HandbookPageProps> = ({
                       />
                       <span>{item.title}</span>
                     </span>
-                    <ChevronRight size={15} className="site-toc-chevron" aria-hidden="true" />
+                    <span className="site-toc-right">
+                      <span className="site-toc-page-badge">Trang {item.pdfPage}</span>
+                      <ChevronRight size={15} className="site-toc-chevron" aria-hidden="true" />
+                    </span>
                   </button>
                 </li>
               ))}
@@ -109,7 +112,7 @@ export const HandbookPage: React.FC<HandbookPageProps> = ({
                 type="button"
                 className="site-btn-coral site-btn-lg"
                 style={{ width: '100%' }}
-                onClick={onOpenPdfViewer}
+                onClick={() => onOpenPdfViewer(1)}
               >
                 <BookOpen size={17} aria-hidden="true" />
                 <span>Mở cẩm nang</span>

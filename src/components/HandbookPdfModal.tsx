@@ -25,12 +25,14 @@ interface HandbookPdfModalProps {
   isOpen: boolean;
   onClose: () => void;
   pdfUrl?: string;
+  initialPage?: number;
 }
 
 interface PdfCanvasPageProps {
   pdfDoc: PDFDocumentProxy;
   pageNumber: number;
   scale: number;
+  eagerRender?: boolean;
   onRegisterElement?: (pageNumber: number, el: HTMLDivElement | null) => void;
   onBecameVisible?: (pageNumber: number) => void;
 }
@@ -47,12 +49,13 @@ const PdfCanvasPage: React.FC<PdfCanvasPageProps> = ({
   pdfDoc,
   pageNumber,
   scale,
+  eagerRender = false,
   onRegisterElement,
   onBecameVisible,
 }) => {
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [shouldRender, setShouldRender] = useState(pageNumber <= 2);
+  const [shouldRender, setShouldRender] = useState(eagerRender || pageNumber <= 2);
   const [rendering, setRendering] = useState(true);
 
   const setWrapperNode = useCallback(
@@ -160,11 +163,13 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
   isOpen,
   onClose,
   pdfUrl,
+  initialPage = 1,
 }) => {
   const resolvedPdfUrl = pdfUrl ?? assetUrl('Cam-Nang-An-Toan-Lang-Kinh-Nho.pdf');
   const shellRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const pageElementsRef = useRef<Record<number, HTMLDivElement | null>>({});
+  const pendingInitialPageRef = useRef<number | null>(null);
 
   const [pdfDoc, setPdfDoc] = useState<PDFDocumentProxy | null>(null);
   const [numPages, setNumPages] = useState(0);
@@ -191,7 +196,9 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
     setLoadProgress(0);
     setPdfDoc(null);
     setNumPages(0);
-    setCurrentPage(1);
+    const startPage = Math.max(1, initialPage);
+    setCurrentPage(startPage);
+    pendingInitialPageRef.current = startPage > 1 ? startPage : null;
     setZoomMode('fit');
 
     (async () => {
@@ -227,6 +234,7 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
 
         setBasePageSize({ width: vp.width, height: vp.height });
         setNumPages(doc.numPages);
+        setCurrentPage((prev) => Math.max(1, Math.min(doc.numPages, prev)));
         setPdfDoc(doc);
         setIsLoading(false);
         setLoadProgress(100);
@@ -244,7 +252,28 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
       void loadedDoc?.cleanup();
       void loadingTask?.destroy();
     };
-  }, [isOpen, resolvedPdfUrl]);
+  }, [isOpen, resolvedPdfUrl, initialPage]);
+
+  // Scroll cleanly to requested initialPage once pages have rendered and sized
+  useEffect(() => {
+    if (!isOpen || !pdfDoc || !basePageSize || numPages === 0) return;
+    const requested = pendingInitialPageRef.current;
+    if (!requested) return;
+
+    const target = Math.max(1, Math.min(numPages, requested));
+    pendingInitialPageRef.current = null;
+    setCurrentPage(target);
+
+    const frame = requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        pageElementsRef.current[target]?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [isOpen, pdfDoc, basePageSize, numPages]);
 
   // Compute responsive fit-to-container scale whenever stage size or page dimensions change
   useEffect(() => {
@@ -532,6 +561,7 @@ export const HandbookPdfModal: React.FC<HandbookPdfModalProps> = ({
                     pdfDoc={pdfDoc}
                     pageNumber={pageNum}
                     scale={activeScale}
+                    eagerRender={Math.abs(pageNum - initialPage) <= 1}
                     onRegisterElement={registerPageElement}
                     onBecameVisible={setCurrentPage}
                   />
