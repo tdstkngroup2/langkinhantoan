@@ -8,9 +8,11 @@ import { NotebookModal } from './components/NotebookModal';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
 import { AboutPage } from './components/pages/AboutPage';
+import { FeedbackPage } from './components/pages/FeedbackPage';
 import { HandbookPage } from './components/pages/HandbookPage';
 import { HomePage } from './components/pages/HomePage';
 import { JourneyPage } from './components/pages/JourneyPage';
+import { RegistrationPage } from './components/pages/RegistrationPage';
 import { SCENARIOS } from './data/scenarios';
 import { ChoiceOption, SavedProgress } from './types/game';
 import {
@@ -246,7 +248,7 @@ export const App: React.FC = () => {
               </div>
             </div>
 
-            <div className="site-band-warm site-band-last">
+            <div className="site-band-warm">
               <div className="site-container">
                 <HandbookPage
                   onOpenPdfViewer={openPdfViewer}
@@ -255,6 +257,18 @@ export const App: React.FC = () => {
                     setHandbookOpen(true);
                   }}
                 />
+              </div>
+            </div>
+
+            <div className="site-band-cream">
+              <div className="site-container">
+                <FeedbackPage />
+              </div>
+            </div>
+
+            <div className="site-band-warm site-band-last">
+              <div className="site-container">
+                <RegistrationPage />
               </div>
               <BotanicalCornerLeft />
               <BotanicalCornerRight />

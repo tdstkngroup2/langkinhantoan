@@ -175,11 +175,13 @@ describe('4-Page Website Spec v2.0 & Gameplay Flow (Integration)', () => {
   it('renders all 4 sections on a single scroll-down homepage with shared header/footer and spec links', () => {
     render(<App />);
 
-    // All 4 sections exist simultaneously in scroll-down flow
+    // All 6 sections exist simultaneously in scroll-down flow
     expect(document.getElementById('trang-chu')).toBeInTheDocument();
     expect(document.getElementById('ve-du-an')).toBeInTheDocument();
     expect(document.getElementById('hanh-trinh-7-ngay')).toBeInTheDocument();
     expect(document.getElementById('cam-nang')).toBeInTheDocument();
+    expect(document.getElementById('danh-gia')).toBeInTheDocument();
+    expect(document.getElementById('dang-ky')).toBeInTheDocument();
 
     // Section 1: Trang chủ
     expect(
@@ -443,5 +445,55 @@ describe('4-Page Website Spec v2.0 & Gameplay Flow (Integration)', () => {
     const day1Btn = screen.getByRole('button', { name: /^Ngày 1:/i });
     expect(updatedDay3Btn).toHaveTextContent(/Đã xong/i);
     expect(day1Btn).not.toHaveTextContent(/Đã xong/i);
+  });
+
+  it('displays community feedback reviews and allows submitting a new review', () => {
+    render(<App />);
+
+    expect(
+      screen.getByRole('heading', { name: /Đánh giá từ người trải nghiệm/i })
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Minh Châu/i)).toBeInTheDocument();
+    expect(screen.getByText(/Cô Thanh Hương/i)).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText(/Tên của bạn/i), {
+      target: { value: 'Ngọc Lan' },
+    });
+    fireEvent.change(screen.getByLabelText(/Nội dung đánh giá/i), {
+      target: { value: 'Trò chơi rất trực quan, mình thích phần cẩm nang đọc ngay trên web.' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Gửi đánh giá/i }));
+
+    expect(screen.getByText('Ngọc Lan')).toBeInTheDocument();
+    expect(
+      screen.getByText(/Trò chơi rất trực quan, mình thích phần cẩm nang đọc ngay trên web\./i)
+    ).toBeInTheDocument();
+  });
+
+  it('allows registering for project activities with validation and confirmation ticket', () => {
+    render(<App />);
+
+    expect(
+      screen.getByRole('heading', { name: /Đăng ký tham gia hoạt động/i })
+    ).toBeInTheDocument();
+
+    // Trigger validation error when submitting empty form
+    fireEvent.click(screen.getByRole('button', { name: /Gửi đăng ký tham gia/i }));
+    expect(screen.getByRole('alert')).toHaveTextContent(/Vui lòng nhập họ và tên/i);
+
+    // Fill valid registration data
+    fireEvent.change(screen.getByLabelText(/Họ và tên/i), {
+      target: { value: 'Trần Minh Khôi' },
+    });
+    fireEvent.change(screen.getByLabelText(/Hộp thư điện tử/i), {
+      target: { value: 'minhkhoi@example.com' },
+    });
+    fireEvent.change(screen.getByLabelText(/Số điện thoại/i), {
+      target: { value: '0912345678' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Gửi đăng ký tham gia/i }));
+
+    expect(screen.getByText(/Đăng ký tham gia thành công/i)).toBeInTheDocument();
+    expect(screen.getByText(/Trần Minh Khôi/i)).toBeInTheDocument();
   });
 });

@@ -1,4 +1,10 @@
-export type SitePage = 'home' | 'about' | 'journey' | 'handbook';
+export type SitePage =
+  | 'home'
+  | 'about'
+  | 'journey'
+  | 'handbook'
+  | 'feedback'
+  | 'register';
 
 export type AppMode = 'site' | 'play' | 'end';
 
@@ -22,6 +28,8 @@ export const SITE_NAV_ITEMS: {
     hash: '#/hanh-trinh-7-ngay',
   },
   { id: 'handbook', label: 'Cẩm nang', sectionId: 'cam-nang', hash: '#/cam-nang' },
+  { id: 'feedback', label: 'Đánh giá', sectionId: 'danh-gia', hash: '#/danh-gia' },
+  { id: 'register', label: 'Đăng ký', sectionId: 'dang-ky', hash: '#/dang-ky' },
 ];
 
 export function parseHashRoute(hashStr: string): RouteState {
@@ -41,6 +49,12 @@ export function parseHashRoute(hashStr: string): RouteState {
   }
   if (clean === 'cam-nang' || clean === 'handbook') {
     return { mode: 'site', page: 'handbook' };
+  }
+  if (clean === 'danh-gia' || clean === 'feedback') {
+    return { mode: 'site', page: 'feedback' };
+  }
+  if (clean === 'dang-ky' || clean === 'register') {
+    return { mode: 'site', page: 'register' };
   }
   return { mode: 'site', page: 'home' };
 }
